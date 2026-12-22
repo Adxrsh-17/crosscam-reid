@@ -11,8 +11,14 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.95.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "react-dropzone": "^20.2.3",
+    "react-router-dom": "^7.18.8",
+    "recharts": "^3.11.3",
+    "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",
