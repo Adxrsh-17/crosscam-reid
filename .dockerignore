@@ -1,0 +1,57 @@
+# Git and private docs
+.git/
+.gitignore
+_private/
+
+# Datasets and archives
+Market-1501*/
+data/
+datasets/
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+
+# Training code, logs, checkpoints (serving uses only model_service/model.onnx)
+training/
+splits/
+tests/
+samples/
+*.pth
+*.pt
+*.ckpt
+*.bin
+*.safetensors
+*.onnx
+!model_service/model.onnx
+checkpoints/
+weights/
+
+# Local runtime / storage
+*.db
+*.sqlite
+*.sqlite3
+uploads/
+storage/
+
+# Python / venv
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+env/
+ENV/
+
+# Secrets / IDE / OS
+.env
+.env.*
+*.pem
+*.key
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
