@@ -1,0 +1,2 @@
+epoch,lr,loss,ce_loss,tri_loss,tri_active_frac,val_rank1,val_map,epoch_sec
+1,0.00003500,10.285604,6.376643,3.908961,0.989806,0.234767,0.129775,71.14

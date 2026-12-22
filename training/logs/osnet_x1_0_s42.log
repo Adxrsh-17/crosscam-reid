@@ -1,0 +1,67 @@
+========================================================================
+Run: osnet_x1_0_s42 | device=cuda | amp=True
+GPU: NVIDIA GeForce RTX 4060 Laptop GPU | VRAM: 8.00 GB
+Args: {'weights': WindowsPath('weights/osnet_x1_0_imagenet.pth'), 'train_ids': WindowsPath('splits/train_ids.txt'), 'val_ids': WindowsPath('splits/val_ids.txt'), 'epochs': 60, 'warmup_epochs': 10, 'p': 16, 'k': 4, 'lr': 0.00035, 'weight_decay': 0.0005, 'margin': 0.3, 'label_smoothing': 0.1, 'eval_every': 5, 'save_every': 5, 'workers': 4, 'seed': 42, 'run_name': 'osnet_x1_0_s42', 'ckpt_dir': WindowsPath('checkpoints'), 'log_dir': WindowsPath('training/logs'), 'resume': None, 'no_amp': False, 'smoke': False}
+Train: 10550 images, 601 IDs
+Val:   2386 images, 150 IDs
+Loaded 565/567 backbone keys from osnet_x1_0_imagenet.pth (skipped classifier only: ckpt=['classifier.weight', 'classifier.bias'], model=['classifier.weight', 'classifier.bias'])
+Epoch 001/60 | lr=3.50e-05 | loss=10.2856 (ce=6.3766, tri=3.9090, act=0.990) | 72.1s | peak_vram=2639 MiB
+Epoch 002/60 | lr=7.00e-05 | loss=8.9593 (ce=6.2488, tri=2.7105, act=0.928) | 41.0s | peak_vram=2639 MiB
+Epoch 003/60 | lr=1.05e-04 | loss=7.8960 (ce=5.9495, tri=1.9465, act=0.826) | 41.1s | peak_vram=2639 MiB
+Epoch 004/60 | lr=1.40e-04 | loss=6.7903 (ce=5.4310, tri=1.3593, act=0.694) | 40.0s | peak_vram=2639 MiB
+Epoch 005/60 | lr=1.75e-04 | loss=5.7156 (ce=4.7367, tri=0.9789, act=0.544) | VAL R1=72.58% mAP=56.95% *BEST* | 41.0s | peak_vram=2639 MiB
+Epoch 006/60 | lr=2.10e-04 | loss=4.6572 (ce=3.9420, tri=0.7152, act=0.428) | 38.2s | peak_vram=2639 MiB
+Epoch 007/60 | lr=2.45e-04 | loss=3.7233 (ce=3.1527, tri=0.5707, act=0.342) | 38.3s | peak_vram=2639 MiB
+Epoch 008/60 | lr=2.80e-04 | loss=2.9548 (ce=2.5176, tri=0.4372, act=0.287) | 38.3s | peak_vram=2639 MiB
+Epoch 009/60 | lr=3.15e-04 | loss=2.3874 (ce=2.0517, tri=0.3357, act=0.228) | 38.2s | peak_vram=2639 MiB
+Epoch 010/60 | lr=3.50e-04 | loss=2.0658 (ce=1.7859, tri=0.2800, act=0.204) | VAL R1=84.95% mAP=74.04% *BEST* | 39.4s | peak_vram=2639 MiB
+Epoch 011/60 | lr=3.50e-04 | loss=1.8369 (ce=1.6075, tri=0.2294, act=0.171) | 41.1s | peak_vram=2639 MiB
+Epoch 012/60 | lr=3.50e-04 | loss=1.7517 (ce=1.5308, tri=0.2209, act=0.171) | 41.0s | peak_vram=2639 MiB
+Epoch 013/60 | lr=3.49e-04 | loss=1.6110 (ce=1.4474, tri=0.1636, act=0.137) | 38.9s | peak_vram=2639 MiB
+Epoch 014/60 | lr=3.47e-04 | loss=1.5689 (ce=1.4151, tri=0.1537, act=0.125) | 40.2s | peak_vram=2639 MiB
+Epoch 015/60 | lr=3.45e-04 | loss=1.5217 (ce=1.3810, tri=0.1408, act=0.120) | VAL R1=88.53% mAP=78.39% *BEST* | 39.3s | peak_vram=2639 MiB
+Epoch 016/60 | lr=3.42e-04 | loss=1.4794 (ce=1.3590, tri=0.1204, act=0.113) | 41.3s | peak_vram=2639 MiB
+Epoch 017/60 | lr=3.38e-04 | loss=1.4632 (ce=1.3336, tri=0.1296, act=0.110) | 41.4s | peak_vram=2639 MiB
+Epoch 018/60 | lr=3.34e-04 | loss=1.4068 (ce=1.3092, tri=0.0976, act=0.099) | 41.6s | peak_vram=2639 MiB
+Epoch 019/60 | lr=3.29e-04 | loss=1.3838 (ce=1.2904, tri=0.0934, act=0.091) | 42.2s | peak_vram=2639 MiB
+Epoch 020/60 | lr=3.23e-04 | loss=1.3772 (ce=1.2902, tri=0.0870, act=0.086) | VAL R1=91.22% mAP=80.47% *BEST* | 40.1s | peak_vram=2639 MiB
+Epoch 021/60 | lr=3.17e-04 | loss=1.3412 (ce=1.2646, tri=0.0767, act=0.078) | 41.9s | peak_vram=2639 MiB
+Epoch 022/60 | lr=3.10e-04 | loss=1.3219 (ce=1.2528, tri=0.0691, act=0.074) | 43.3s | peak_vram=2639 MiB
+Epoch 023/60 | lr=3.03e-04 | loss=1.3231 (ce=1.2463, tri=0.0767, act=0.078) | 41.7s | peak_vram=2639 MiB
+Epoch 024/60 | lr=2.95e-04 | loss=1.2990 (ce=1.2344, tri=0.0646, act=0.067) | 41.2s | peak_vram=2639 MiB
+Epoch 025/60 | lr=2.87e-04 | loss=1.3164 (ce=1.2369, tri=0.0795, act=0.075) | VAL R1=90.50% mAP=81.04% *BEST* | 42.0s | peak_vram=2639 MiB
+Epoch 026/60 | lr=2.79e-04 | loss=1.2829 (ce=1.2211, tri=0.0618, act=0.064) | 41.4s | peak_vram=2639 MiB
+Epoch 027/60 | lr=2.70e-04 | loss=1.2774 (ce=1.2136, tri=0.0638, act=0.068) | 42.1s | peak_vram=2639 MiB
+Epoch 028/60 | lr=2.60e-04 | loss=1.2587 (ce=1.2039, tri=0.0548, act=0.057) | 40.7s | peak_vram=2639 MiB
+Epoch 029/60 | lr=2.51e-04 | loss=1.2393 (ce=1.1953, tri=0.0440, act=0.052) | 40.9s | peak_vram=2639 MiB
+Epoch 030/60 | lr=2.41e-04 | loss=1.2336 (ce=1.1875, tri=0.0461, act=0.054) | VAL R1=91.58% mAP=83.15% *BEST* | 41.3s | peak_vram=2639 MiB
+Epoch 031/60 | lr=2.30e-04 | loss=1.2284 (ce=1.1868, tri=0.0416, act=0.047) | 41.8s | peak_vram=2639 MiB
+Epoch 032/60 | lr=2.20e-04 | loss=1.2256 (ce=1.1774, tri=0.0482, act=0.049) | 41.6s | peak_vram=2639 MiB
+Epoch 033/60 | lr=2.09e-04 | loss=1.2091 (ce=1.1698, tri=0.0394, act=0.046) | 41.6s | peak_vram=2639 MiB
+Epoch 034/60 | lr=1.98e-04 | loss=1.2084 (ce=1.1691, tri=0.0393, act=0.046) | 42.2s | peak_vram=2639 MiB
+Epoch 035/60 | lr=1.88e-04 | loss=1.2021 (ce=1.1666, tri=0.0355, act=0.042) | VAL R1=93.01% mAP=83.21% *BEST* | 42.4s | peak_vram=2639 MiB
+Epoch 036/60 | lr=1.77e-04 | loss=1.1869 (ce=1.1557, tri=0.0313, act=0.039) | 42.1s | peak_vram=2639 MiB
+Epoch 037/60 | lr=1.66e-04 | loss=1.1850 (ce=1.1523, tri=0.0327, act=0.040) | 39.9s | peak_vram=2639 MiB
+Epoch 038/60 | lr=1.55e-04 | loss=1.1705 (ce=1.1420, tri=0.0285, act=0.034) | 39.6s | peak_vram=2639 MiB
+Epoch 039/60 | lr=1.44e-04 | loss=1.1726 (ce=1.1437, tri=0.0289, act=0.034) | 39.4s | peak_vram=2639 MiB
+Epoch 040/60 | lr=1.34e-04 | loss=1.1634 (ce=1.1359, tri=0.0275, act=0.031) | VAL R1=93.37% mAP=83.88% *BEST* | 39.6s | peak_vram=2639 MiB
+Epoch 041/60 | lr=1.23e-04 | loss=1.1571 (ce=1.1363, tri=0.0208, act=0.028) | 40.0s | peak_vram=2639 MiB
+Epoch 042/60 | lr=1.13e-04 | loss=1.1523 (ce=1.1276, tri=0.0248, act=0.031) | 41.7s | peak_vram=2639 MiB
+Epoch 043/60 | lr=1.03e-04 | loss=1.1426 (ce=1.1240, tri=0.0186, act=0.028) | 41.1s | peak_vram=2639 MiB
+Epoch 044/60 | lr=9.33e-05 | loss=1.1394 (ce=1.1193, tri=0.0202, act=0.026) | 41.1s | peak_vram=2639 MiB
+Epoch 045/60 | lr=8.39e-05 | loss=1.1359 (ce=1.1202, tri=0.0157, act=0.023) | VAL R1=93.55% mAP=84.69% *BEST* | 41.0s | peak_vram=2639 MiB
+Epoch 046/60 | lr=7.49e-05 | loss=1.1275 (ce=1.1128, tri=0.0146, act=0.023) | 41.7s | peak_vram=2639 MiB
+Epoch 047/60 | lr=6.63e-05 | loss=1.1328 (ce=1.1118, tri=0.0210, act=0.028) | 39.0s | peak_vram=2639 MiB
+Epoch 048/60 | lr=5.82e-05 | loss=1.1286 (ce=1.1121, tri=0.0165, act=0.024) | 38.9s | peak_vram=2639 MiB
+Epoch 049/60 | lr=5.05e-05 | loss=1.1227 (ce=1.1066, tri=0.0162, act=0.022) | 38.4s | peak_vram=2639 MiB
+Epoch 050/60 | lr=4.33e-05 | loss=1.1200 (ce=1.1053, tri=0.0147, act=0.021) | VAL R1=94.09% mAP=85.31% *BEST* | 41.9s | peak_vram=2639 MiB
+Epoch 051/60 | lr=3.66e-05 | loss=1.1163 (ce=1.1032, tri=0.0131, act=0.019) | 40.8s | peak_vram=2639 MiB
+Epoch 052/60 | lr=3.05e-05 | loss=1.1191 (ce=1.1030, tri=0.0161, act=0.023) | 38.7s | peak_vram=2639 MiB
+Epoch 053/60 | lr=2.49e-05 | loss=1.1215 (ce=1.1017, tri=0.0198, act=0.025) | 42.8s | peak_vram=2639 MiB
+Epoch 054/60 | lr=2.00e-05 | loss=1.1109 (ce=1.0990, tri=0.0119, act=0.018) | 44.6s | peak_vram=2639 MiB
+Epoch 055/60 | lr=1.57e-05 | loss=1.1126 (ce=1.0972, tri=0.0154, act=0.020) | VAL R1=93.91% mAP=85.36% *BEST* | 42.1s | peak_vram=2639 MiB
+Epoch 056/60 | lr=1.20e-05 | loss=1.1101 (ce=1.0967, tri=0.0134, act=0.020) | 40.5s | peak_vram=2639 MiB
+Epoch 057/60 | lr=8.94e-06 | loss=1.1061 (ce=1.0942, tri=0.0119, act=0.019) | 41.9s | peak_vram=2639 MiB
+Epoch 058/60 | lr=6.57e-06 | loss=1.1031 (ce=1.0929, tri=0.0102, act=0.017) | 38.8s | peak_vram=2639 MiB
+Epoch 059/60 | lr=4.87e-06 | loss=1.1040 (ce=1.0923, tri=0.0116, act=0.018) | 38.7s | peak_vram=2639 MiB
+Epoch 060/60 | lr=3.84e-06 | loss=1.1120 (ce=1.0954, tri=0.0166, act=0.021) | VAL R1=93.73% mAP=85.51% *BEST* | 37.9s | peak_vram=2639 MiB

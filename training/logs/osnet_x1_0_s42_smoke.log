@@ -1,0 +1,12 @@
+========================================================================
+Run: osnet_x1_0_s42_smoke | device=cuda | amp=True
+GPU: NVIDIA GeForce RTX 4060 Laptop GPU | VRAM: 8.00 GB
+Args: {'weights': WindowsPath('weights/osnet_x1_0_imagenet.pth'), 'train_ids': WindowsPath('splits/train_ids.txt'), 'val_ids': WindowsPath('splits/val_ids.txt'), 'epochs': 60, 'warmup_epochs': 10, 'p': 16, 'k': 4, 'lr': 0.00035, 'weight_decay': 0.0005, 'margin': 0.3, 'label_smoothing': 0.1, 'eval_every': 5, 'save_every': 5, 'workers': 4, 'seed': 42, 'run_name': 'osnet_x1_0_s42', 'ckpt_dir': WindowsPath('checkpoints'), 'log_dir': WindowsPath('training/logs'), 'resume': None, 'no_amp': False, 'smoke': True}
+Train: 10550 images, 601 IDs
+Val:   2386 images, 150 IDs
+Loaded 565/567 backbone keys from osnet_x1_0_imagenet.pth (skipped classifier only: ckpt=['classifier.weight', 'classifier.bias'], model=['classifier.weight', 'classifier.bias'])
+P x K check PASSED: batch=(64, 3, 256, 128), unique_ids=16, counts_per_id=[4]
+Epoch 001/60 | lr=3.50e-05 | loss=10.2856 (ce=6.3766, tri=3.9090, act=0.990) | VAL R1=23.48% mAP=12.98% | 71.1s | peak_vram=2639 MiB
+------------------------------------------------------------------------
+SMOKE RUN COMPLETE: 1 epoch = 71.1s | peak VRAM = 2639 MiB
+Projected 60-epoch total (train only): ~71.1 min
