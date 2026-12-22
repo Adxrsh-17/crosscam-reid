@@ -1,0 +1,42 @@
+{
+  "model": "osnet_x1_0_imagenet_baseline (untrained)",
+  "weights": "weights\\osnet_x1_0_imagenet.pth",
+  "split": "validation_only (150 IDs from bounding_box_train)",
+  "num_val_images": 2386,
+  "num_val_ids": 150,
+  "cpu_ms_per_image": 37.22,
+  "closed_set_val": {
+    "rank1": 0.215054,
+    "mAP": 0.103653,
+    "valid_queries": 558,
+    "skipped_queries": 0,
+    "gallery_size": 1828
+  },
+  "open_set_val_20_partitions": {
+    "1%": {
+      "threshold": 0.156588,
+      "strangers_accepted": 0.010008,
+      "known_rejected": 0.979023,
+      "wrong_name": 0.009899,
+      "num_stranger_queries": 15787,
+      "num_known_queries": 25457
+    },
+    "5%": {
+      "threshold": 0.179961,
+      "strangers_accepted": 0.050041,
+      "known_rejected": 0.921279,
+      "wrong_name": 0.047138,
+      "num_stranger_queries": 15787,
+      "num_known_queries": 25457
+    },
+    "10%": {
+      "threshold": 0.194033,
+      "strangers_accepted": 0.100082,
+      "known_rejected": 0.84739,
+      "wrong_name": 0.097262,
+      "num_stranger_queries": 15787,
+      "num_known_queries": 25457
+    }
+  },
+  "skipped_known_queries_open_set": 476
+}
