@@ -1,0 +1,62 @@
+# Private planning docs, brief PDF, and progress notes (never commit)
+_private/
+
+# Datasets and archives (never commit Market-1501 or any dataset images)
+Market-1501*/
+data/
+datasets/
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+
+# Model checkpoints and ONNX files (only the frozen serving model is committed)
+*.pth
+*.pt
+*.ckpt
+*.bin
+*.safetensors
+*.onnx
+!model_service/model.onnx
+checkpoints/
+weights/
+
+# Local runtime / storage
+*.db
+*.sqlite
+*.sqlite3
+uploads/
+storage/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
