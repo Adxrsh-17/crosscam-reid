@@ -1,0 +1,64 @@
+========================================================================
+EXP RUN: E7_domain_aug | moderate_pos=False | domain_aug=True
+device=cuda | amp=True | args={'run_name': 'E7_domain_aug', 'moderate_positive': False, 'domain_aug': True, 'epochs': 60, 'warmup_epochs': 10, 'p': 16, 'k': 4, 'lr': 0.00035, 'weight_decay': 0.0005, 'margin': 0.3, 'label_smoothing': 0.1, 'eval_every': 5, 'save_every': 15, 'workers': 4, 'seed': 42, 'weights': WindowsPath('weights/osnet_x1_0_imagenet.pth'), 'ckpt_dir': WindowsPath('checkpoints'), 'log_dir': WindowsPath('training/logs')}
+Loaded 565/567 backbone keys from osnet_x1_0_imagenet.pth (skipped classifier only: ckpt=['classifier.weight', 'classifier.bias'], model=['classifier.weight', 'classifier.bias'])
+Epoch 001/60 | lr=3.50e-05 | loss=10.3114 (ce=6.3777, tri=3.9337, act=0.988) | 66.0s
+Epoch 002/60 | lr=7.00e-05 | loss=9.0390 (ce=6.2559, tri=2.7832, act=0.937) | 38.6s
+Epoch 003/60 | lr=1.05e-04 | loss=8.0651 (ce=5.9728, tri=2.0923, act=0.850) | 38.7s
+Epoch 004/60 | lr=1.40e-04 | loss=7.0549 (ce=5.4856, tri=1.5693, act=0.743) | 38.7s
+Epoch 005/60 | lr=1.75e-04 | loss=5.9032 (ce=4.8098, tri=1.0934, act=0.586) | VAL R1=69.18% mAP=54.04% *BEST* | 38.5s
+Epoch 006/60 | lr=2.10e-04 | loss=4.8297 (ce=4.0335, tri=0.7962, act=0.468) | 39.4s
+Epoch 007/60 | lr=2.45e-04 | loss=3.8413 (ce=3.2405, tri=0.6007, act=0.360) | 38.1s
+Epoch 008/60 | lr=2.80e-04 | loss=3.0984 (ce=2.5982, tri=0.5002, act=0.313) | 39.1s
+Epoch 009/60 | lr=3.15e-04 | loss=2.4857 (ce=2.1178, tri=0.3679, act=0.242) | 39.4s
+Epoch 010/60 | lr=3.50e-04 | loss=2.1800 (ce=1.8487, tri=0.3313, act=0.226) | VAL R1=85.66% mAP=73.76% *BEST* | 39.2s
+Epoch 011/60 | lr=3.50e-04 | loss=1.8936 (ce=1.6482, tri=0.2455, act=0.187) | 38.3s
+Epoch 012/60 | lr=3.50e-04 | loss=1.7764 (ce=1.5541, tri=0.2223, act=0.173) | 36.9s
+Epoch 013/60 | lr=3.49e-04 | loss=1.6737 (ce=1.4844, tri=0.1893, act=0.154) | 40.0s
+Epoch 014/60 | lr=3.47e-04 | loss=1.5873 (ce=1.4336, tri=0.1537, act=0.132) | 38.4s
+Epoch 015/60 | lr=3.45e-04 | loss=1.5377 (ce=1.3925, tri=0.1453, act=0.129) | VAL R1=90.86% mAP=78.50% *BEST* | 40.3s
+Epoch 016/60 | lr=3.42e-04 | loss=1.5044 (ce=1.3704, tri=0.1340, act=0.120) | 40.2s
+Epoch 017/60 | lr=3.38e-04 | loss=1.4887 (ce=1.3516, tri=0.1371, act=0.118) | 40.0s
+Epoch 018/60 | lr=3.34e-04 | loss=1.4548 (ce=1.3292, tri=0.1256, act=0.114) | 39.0s
+Epoch 019/60 | lr=3.29e-04 | loss=1.4048 (ce=1.3059, tri=0.0989, act=0.095) | 40.4s
+Epoch 020/60 | lr=3.23e-04 | loss=1.4021 (ce=1.2997, tri=0.1023, act=0.096) | VAL R1=90.50% mAP=80.14% *BEST* | 39.3s
+Epoch 021/60 | lr=3.17e-04 | loss=1.3803 (ce=1.2837, tri=0.0965, act=0.098) | 38.7s
+Epoch 022/60 | lr=3.10e-04 | loss=1.3525 (ce=1.2707, tri=0.0818, act=0.084) | 37.4s
+Epoch 023/60 | lr=3.03e-04 | loss=1.3511 (ce=1.2582, tri=0.0930, act=0.091) | 39.2s
+Epoch 024/60 | lr=2.95e-04 | loss=1.3373 (ce=1.2520, tri=0.0853, act=0.079) | 42.5s
+Epoch 025/60 | lr=2.87e-04 | loss=1.3265 (ce=1.2491, tri=0.0774, act=0.077) | VAL R1=91.04% mAP=80.77% *BEST* | 41.2s
+Epoch 026/60 | lr=2.79e-04 | loss=1.2964 (ce=1.2307, tri=0.0657, act=0.070) | 41.8s
+Epoch 027/60 | lr=2.70e-04 | loss=1.2863 (ce=1.2192, tri=0.0671, act=0.072) | 41.9s
+Epoch 028/60 | lr=2.60e-04 | loss=1.2790 (ce=1.2183, tri=0.0607, act=0.063) | 40.8s
+Epoch 029/60 | lr=2.51e-04 | loss=1.2620 (ce=1.2042, tri=0.0578, act=0.062) | 42.5s
+Epoch 030/60 | lr=2.41e-04 | loss=1.2480 (ce=1.1981, tri=0.0498, act=0.056) | VAL R1=91.58% mAP=81.67% *BEST* | 40.7s
+Epoch 031/60 | lr=2.30e-04 | loss=1.2412 (ce=1.1973, tri=0.0440, act=0.050) | 58.6s
+Epoch 032/60 | lr=2.20e-04 | loss=1.2410 (ce=1.1876, tri=0.0534, act=0.052) | 40.9s
+Epoch 033/60 | lr=2.09e-04 | loss=1.2268 (ce=1.1802, tri=0.0467, act=0.051) | 46.2s
+Epoch 034/60 | lr=1.98e-04 | loss=1.2228 (ce=1.1785, tri=0.0443, act=0.052) | 44.7s
+Epoch 035/60 | lr=1.88e-04 | loss=1.2066 (ce=1.1718, tri=0.0348, act=0.043) | VAL R1=93.73% mAP=83.80% *BEST* | 42.6s
+Epoch 036/60 | lr=1.77e-04 | loss=1.1955 (ce=1.1630, tri=0.0325, act=0.041) | 41.2s
+Epoch 037/60 | lr=1.66e-04 | loss=1.1907 (ce=1.1591, tri=0.0316, act=0.039) | 41.1s
+Epoch 038/60 | lr=1.55e-04 | loss=1.1925 (ce=1.1562, tri=0.0363, act=0.043) | 44.7s
+Epoch 039/60 | lr=1.44e-04 | loss=1.1735 (ce=1.1465, tri=0.0269, act=0.035) | 40.4s
+Epoch 040/60 | lr=1.34e-04 | loss=1.1746 (ce=1.1431, tri=0.0316, act=0.037) | VAL R1=92.65% mAP=84.14% *BEST* | 41.3s
+Epoch 041/60 | lr=1.23e-04 | loss=1.1637 (ce=1.1396, tri=0.0241, act=0.031) | 40.0s
+Epoch 042/60 | lr=1.13e-04 | loss=1.1633 (ce=1.1353, tri=0.0280, act=0.033) | 41.5s
+Epoch 043/60 | lr=1.03e-04 | loss=1.1625 (ce=1.1352, tri=0.0274, act=0.036) | 40.7s
+Epoch 044/60 | lr=9.33e-05 | loss=1.1505 (ce=1.1289, tri=0.0216, act=0.030) | 40.0s
+Epoch 045/60 | lr=8.39e-05 | loss=1.1545 (ce=1.1303, tri=0.0242, act=0.031) | VAL R1=92.65% mAP=84.38% *BEST* | 41.8s
+Epoch 046/60 | lr=7.49e-05 | loss=1.1415 (ce=1.1224, tri=0.0191, act=0.029) | 40.6s
+Epoch 047/60 | lr=6.63e-05 | loss=1.1361 (ce=1.1171, tri=0.0190, act=0.026) | 41.7s
+Epoch 048/60 | lr=5.82e-05 | loss=1.1399 (ce=1.1179, tri=0.0221, act=0.026) | 41.9s
+Epoch 049/60 | lr=5.05e-05 | loss=1.1313 (ce=1.1132, tri=0.0181, act=0.028) | 41.1s
+Epoch 050/60 | lr=4.33e-05 | loss=1.1276 (ce=1.1103, tri=0.0173, act=0.022) | VAL R1=93.73% mAP=85.23% *BEST* | 41.3s
+Epoch 051/60 | lr=3.66e-05 | loss=1.1256 (ce=1.1090, tri=0.0165, act=0.024) | 40.1s
+Epoch 052/60 | lr=3.05e-05 | loss=1.1267 (ce=1.1095, tri=0.0173, act=0.023) | 41.4s
+Epoch 053/60 | lr=2.49e-05 | loss=1.1270 (ce=1.1079, tri=0.0191, act=0.025) | 41.8s
+Epoch 054/60 | lr=2.00e-05 | loss=1.1168 (ce=1.1042, tri=0.0126, act=0.019) | 40.7s
+Epoch 055/60 | lr=1.57e-05 | loss=1.1260 (ce=1.1038, tri=0.0222, act=0.025) | VAL R1=93.01% mAP=85.21% | 41.6s
+Epoch 056/60 | lr=1.20e-05 | loss=1.1229 (ce=1.1058, tri=0.0171, act=0.024) | 42.6s
+Epoch 057/60 | lr=8.94e-06 | loss=1.1161 (ce=1.1019, tri=0.0142, act=0.021) | 42.2s
+Epoch 058/60 | lr=6.57e-06 | loss=1.1173 (ce=1.1026, tri=0.0147, act=0.022) | 41.7s
+Epoch 059/60 | lr=4.87e-06 | loss=1.1142 (ce=1.1010, tri=0.0132, act=0.020) | 43.4s
+Epoch 060/60 | lr=3.84e-06 | loss=1.1143 (ce=1.1009, tri=0.0135, act=0.020) | VAL R1=92.65% mAP=85.33% *BEST* | 42.3s

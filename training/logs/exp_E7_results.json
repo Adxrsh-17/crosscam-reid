@@ -1,0 +1,72 @@
+{
+  "clean": {
+    "id": "E7_domain_aug",
+    "desc": "E7_domain_aug clean val",
+    "rank1": 0.926523,
+    "rank5": 0.982079,
+    "mAP": 0.853188,
+    "cpu_ms_per_query": 14.89,
+    "at_1pct": {
+      "threshold": 0.297244,
+      "strangers_accepted_mean": 0.010028,
+      "known_rejected_mean": 0.830982,
+      "known_rejected_std": 0.018171,
+      "wrong_name_mean": 0.0077,
+      "wrong_name_std": 0.002712,
+      "tpir_mean": 0.161318
+    },
+    "at_5pct": {
+      "threshold": 0.424145,
+      "strangers_accepted_mean": 0.050378,
+      "known_rejected_mean": 0.435932,
+      "known_rejected_std": 0.022838,
+      "wrong_name_mean": 0.017876,
+      "wrong_name_std": 0.005746,
+      "tpir_mean": 0.546192
+    },
+    "at_10pct": {
+      "threshold": 0.488208,
+      "strangers_accepted_mean": 0.100428,
+      "known_rejected_mean": 0.25649,
+      "known_rejected_std": 0.019825,
+      "wrong_name_mean": 0.023543,
+      "wrong_name_std": 0.006201,
+      "tpir_mean": 0.719967
+    }
+  },
+  "corrupted": {
+    "id": "E7_domain_aug_corrupt",
+    "desc": "E7_domain_aug darkened+lowres val",
+    "rank1": 0.88172,
+    "rank5": 0.971326,
+    "mAP": 0.783601,
+    "cpu_ms_per_query": 14.89,
+    "at_1pct": {
+      "threshold": 0.315097,
+      "strangers_accepted_mean": 0.010025,
+      "known_rejected_mean": 0.811384,
+      "known_rejected_std": 0.020317,
+      "wrong_name_mean": 0.006844,
+      "wrong_name_std": 0.003037,
+      "tpir_mean": 0.181772
+    },
+    "at_5pct": {
+      "threshold": 0.409011,
+      "strangers_accepted_mean": 0.050372,
+      "known_rejected_mean": 0.517636,
+      "known_rejected_std": 0.019025,
+      "wrong_name_mean": 0.021011,
+      "wrong_name_std": 0.006359,
+      "tpir_mean": 0.461353
+    },
+    "at_10pct": {
+      "threshold": 0.463236,
+      "strangers_accepted_mean": 0.100728,
+      "known_rejected_mean": 0.335303,
+      "known_rejected_std": 0.015513,
+      "wrong_name_mean": 0.032939,
+      "wrong_name_std": 0.008916,
+      "tpir_mean": 0.631758
+    }
+  }
+}
