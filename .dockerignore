@@ -55,3 +55,7 @@ ENV/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Frontend local artifacts (built cleanly inside Docker)
+frontend/node_modules/
+frontend/dist/

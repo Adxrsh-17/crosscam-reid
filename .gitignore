@@ -60,3 +60,9 @@ desktop.ini
 
 # Jupyter checkpoints
 .ipynb_checkpoints/
+
+# Frontend build output & dependencies
+frontend/node_modules/
+frontend/dist/
+playwright-report/
+test-results/
