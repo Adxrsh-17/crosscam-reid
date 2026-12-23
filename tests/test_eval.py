@@ -153,3 +153,84 @@ def test_store_rejects_mismatched_model_version(tmp_path):
     conn.close()
     with pytest.raises(ModelVersionMismatchError):
         store_v1.search(vec, top_k=5)
+
+
+def test_store_embedding_cache_consistency_and_restart(tmp_path):
+    """In-memory cache skips SQLite reloads on repeated searches and stays exact after mutations."""
+    import sys
+    from pathlib import Path
+    from PIL import Image
+
+    ms_dir = str(Path(__file__).resolve().parent.parent / "model_service")
+    if ms_dir not in sys.path:
+        sys.path.insert(0, ms_dir)
+    from store import GalleryStore
+
+    def unit(dim_idx: int) -> np.ndarray:
+        v = np.zeros(512, dtype=np.float32)
+        v[dim_idx] = 1.0
+        return v
+
+    def mix(a: int, b: int, wa: float) -> np.ndarray:
+        v = np.zeros(512, dtype=np.float32)
+        v[a] = wa
+        v[b] = np.sqrt(1.0 - wa * wa)
+        return v
+
+    img = Image.new("RGB", (64, 128), (90, 90, 90))
+    st = GalleryStore(tmp_path, model_version="model_v1")
+    assert st._cache_loads == 1
+
+    # Enrol alice (close to dim 0) and bob (dim 1)
+    a = st.add_target("alice", [(img, mix(0, 1, 0.9), "sha_a1")])
+    b = st.add_target("bob", [(img, unit(1), "sha_b1")])
+    q = unit(0)
+
+    first = st.search(q, top_k=5)
+    assert st._cache_loads == 2
+    assert first[0]["id"] == a["id"] and first[0]["name"] == "alice"
+    assert first[0]["distance"] == pytest.approx(0.1, abs=1e-6)
+
+    # Repeated searches must hit memory cache without reloading SQLite
+    for _ in range(5):
+        assert st.search(q, top_k=5) == first
+    assert st._cache_loads == 2
+
+    # Must match a fresh store opened from disk
+    assert first == GalleryStore(tmp_path, model_version="model_v1").search(q, top_k=5)
+
+    # Add an exact match image to bob -> bob immediately becomes top-1
+    st.add_images(b["id"], [("bob_exact.jpg", img, q, "sha_b2")])
+    after_add = st.search(q, top_k=5)
+    assert after_add[0]["id"] == b["id"] and after_add[0]["distance"] == pytest.approx(0.0, abs=1e-6)
+    assert after_add == GalleryStore(tmp_path, model_version="model_v1").search(q, top_k=5)
+
+    # Replace bob's images with dim 2 -> old dim-0 embedding is gone, alice wins again
+    st.replace_images(b["id"], [("bob_new.jpg", img, unit(2), "sha_b3")])
+    after_replace = st.search(q, top_k=5)
+    assert after_replace[0]["id"] == a["id"]
+    assert after_replace[1]["id"] == b["id"] and after_replace[1]["distance"] == pytest.approx(1.0, abs=1e-6)
+    assert after_replace == GalleryStore(tmp_path, model_version="model_v1").search(q, top_k=5)
+
+    # Rename alice -> search immediately reflects new name with same ID
+    st.rename_target(a["id"], "alice_renamed")
+    after_rename = st.search(q, top_k=5)
+    assert after_rename[0]["id"] == a["id"] and after_rename[0]["name"] == "alice_renamed"
+    assert after_rename == GalleryStore(tmp_path, model_version="model_v1").search(q, top_k=5)
+
+    # Delete alice's only image -> only bob remains in search results
+    alice_img_id = st.get_target(a["id"])["images"][0]["id"]
+    st.delete_image(a["id"], alice_img_id)
+    after_del_img = st.search(q, top_k=5)
+    assert [m["id"] for m in after_del_img] == [b["id"]]
+    assert after_del_img == GalleryStore(tmp_path, model_version="model_v1").search(q, top_k=5)
+
+    # Restart simulation -> persisted bob is immediately served from fresh store
+    restarted = GalleryStore(tmp_path, model_version="model_v1")
+    assert restarted.search(q, top_k=5) == after_del_img
+
+    # Delete bob -> gallery empty
+    st.delete_target(b["id"])
+    assert st.search(q, top_k=5) == []
+    assert GalleryStore(tmp_path, model_version="model_v1").search(q, top_k=5) == []
+

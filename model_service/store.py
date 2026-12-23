@@ -54,8 +54,15 @@ class GalleryStore:
 
         self.data_dir.mkdir(parents=True, exist_ok=True)
         self.images_dir.mkdir(parents=True, exist_ok=True)
+        self._cache_mat: Optional[np.ndarray] = None
+        self._cache_meta: List[Tuple[int, str, str]] = []
+        self._cache_dirty: bool = True
+        self._cache_db_counter: int = -1
+        self._cache_loads: int = 0
         self._init_db()
         self._check_model_version()
+        with self._lock:
+            self._reload_cache()
 
     @contextmanager
     def _connect(self):
@@ -230,6 +237,7 @@ class GalleryStore:
                 for p in written_paths:
                     p.unlink(missing_ok=True)
                 raise
+            self._invalidate_cache()
 
         return {"id": target_id, "name": name, "count": saved_count}
 
@@ -311,6 +319,7 @@ class GalleryStore:
                 for p in written_paths:
                     p.unlink(missing_ok=True)
                 raise
+            self._invalidate_cache()
 
         return {"target": target_dict, "added": added, "statuses": statuses}
 
@@ -381,6 +390,7 @@ class GalleryStore:
             # Clean up obsolete files only AFTER SQLite transaction committed cleanly.
             for p in old_paths:
                 p.unlink(missing_ok=True)
+            self._invalidate_cache()
 
         return {"target": target_dict, "replaced_with": saved, "removed_old": len(old_paths), "statuses": statuses}
 
@@ -404,6 +414,7 @@ class GalleryStore:
                         "SELECT id, name, created_at, updated_at FROM targets WHERE id = ?;",
                         (target_id,),
                     ).fetchone()
+                    self._invalidate_cache()
                     return self._build_target_dict(conn, updated)
             except sqlite3.IntegrityError as exc:
                 raise DuplicateTargetError(f"Target name '{clean}' already exists.") from exc
@@ -427,6 +438,7 @@ class GalleryStore:
                 ).fetchone()
                 target_dict = self._build_target_dict(conn, t_row)
             (self.images_dir / str(target_id) / filename).unlink(missing_ok=True)
+            self._invalidate_cache()
         return target_dict
 
     def delete_target(self, target_id: int) -> None:
@@ -442,34 +454,71 @@ class GalleryStore:
                 for p in target_dir.glob("*"):
                     p.unlink(missing_ok=True)
                 target_dir.rmdir()
+            self._invalidate_cache()
+
+    def _read_db_change_counter(self) -> int:
+        """Read SQLite's 4-byte file change counter (offset 24) to detect external writes."""
+        try:
+            with self.db_path.open("rb") as f:
+                f.seek(24)
+                raw = f.read(4)
+            return int.from_bytes(raw, "big") if len(raw) == 4 else -1
+        except OSError:
+            return -1
+
+    def _invalidate_cache(self) -> None:
+        """Mark the in-memory matrix stale; callers must hold self._lock."""
+        self._cache_dirty = True
+
+    def _reload_cache(self) -> None:
+        """Load all embeddings from SQLite into one contiguous float32 matrix.
+
+        Callers must hold self._lock. Replaces matrix and metadata together so
+        readers holding a snapshot reference never observe a partial update.
+        """
+        counter = self._read_db_change_counter()
+        with self._connect() as conn:
+            rows = conn.execute(
+                """
+                SELECT t.id AS target_id, t.name, e.filename, e.model_version, e.vector, e.dim
+                FROM embeddings e
+                JOIN targets t ON t.id = e.target_id
+                ORDER BY t.id, e.id;
+                """
+            ).fetchall()
+
+        if not rows:
+            mat: Optional[np.ndarray] = None
+            meta: List[Tuple[int, str, str]] = []
+        else:
+            vecs = []
+            meta = []
+            for r in rows:
+                if r["model_version"] != self.model_version:
+                    raise ModelVersionMismatchError(
+                        f"Encountered embedding version '{r['model_version']}', expected '{self.model_version}'."
+                    )
+                vecs.append(np.frombuffer(r["vector"], dtype=np.float32))
+                meta.append((int(r["target_id"]), str(r["name"]), str(r["filename"])))
+            mat = np.stack(vecs, axis=0)
+
+        self._cache_mat = mat
+        self._cache_meta = meta
+        self._cache_db_counter = counter
+        self._cache_dirty = False
+        self._cache_loads += 1
 
     def search(self, query_vec: np.ndarray, top_k: int = 5) -> List[Dict[str, Any]]:
         """Rank enrolled targets by MINIMUM cosine distance across each target's images."""
         with self._lock:
-            with self._connect() as conn:
-                rows = conn.execute(
-                    """
-                    SELECT t.id AS target_id, t.name, e.filename, e.model_version, e.vector, e.dim
-                    FROM embeddings e
-                    JOIN targets t ON t.id = e.target_id
-                    ORDER BY t.id, e.id;
-                    """
-                ).fetchall()
+            if self._cache_dirty or self._read_db_change_counter() != self._cache_db_counter:
+                self._reload_cache()
+            mat = self._cache_mat
+            meta = self._cache_meta
 
-        if not rows:
+        if mat is None or not meta:
             return []
 
-        vecs = []
-        meta = []
-        for r in rows:
-            if r["model_version"] != self.model_version:
-                raise ModelVersionMismatchError(
-                    f"Encountered embedding version '{r['model_version']}', expected '{self.model_version}'."
-                )
-            vecs.append(np.frombuffer(r["vector"], dtype=np.float32))
-            meta.append((int(r["target_id"]), str(r["name"]), str(r["filename"])))
-
-        mat = np.stack(vecs, axis=0)
         q = np.asarray(query_vec, dtype=np.float32)
         dists = 1.0 - (mat @ q)
 
