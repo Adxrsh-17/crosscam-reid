@@ -147,19 +147,42 @@ def score_partition_targets(
     evm_lam: Optional[np.ndarray] = None,
     evm_alpha: float = 0.8,
     evm_tau: int = 100,
-) -> Tuple[np.ndarray, np.ndarray, np.ndarray, bool, float]:
-    """Return (top1_score, top2_score, top1_pid, higher_is_better, cpu_ms_per_query)."""
+    q_pids: Optional[np.ndarray] = None,
+    q_cams: Optional[np.ndarray] = None,
+    e_cams: Optional[np.ndarray] = None,
+) -> Tuple[np.ndarray, np.ndarray, np.ndarray, bool, float, np.ndarray]:
+    """Return (top1_score, top2_score, top1_pid, higher_is_better, cpu_ms_per_query, valid_mask).
+
+    When q_pids, q_cams, and e_cams are provided, enrolled images sharing BOTH
+    identity and camera with a known query are excluded (matching final_test.py).
+    Known queries with zero cross-camera enrolled images are marked invalid.
+    """
     t0 = time.perf_counter()
+    valid_mask = np.ones(len(q_feats), dtype=bool)
+    pid_to_col = {int(pid): j for j, pid in enumerate(unique_pids)}
+    pid_to_eidxs = {int(pid): np.where(e_pids == pid)[0] for pid in unique_pids}
+
     if method == "min":
         d_img = cosine_distance_matrix(q_feats, e_feats)
         scores = np.empty((len(q_feats), len(unique_pids)), dtype=np.float32)
         for j, pid in enumerate(unique_pids):
-            scores[:, j] = d_img[:, e_pids == pid].min(axis=1)
+            scores[:, j] = d_img[:, pid_to_eidxs[int(pid)]].min(axis=1)
+        if q_pids is not None and q_cams is not None and e_cams is not None:
+            for i in range(len(q_feats)):
+                qp = int(q_pids[i])
+                if qp not in pid_to_col:
+                    continue
+                eidxs = pid_to_eidxs[qp]
+                keep = eidxs[e_cams[eidxs] != q_cams[i]]
+                if len(keep) == 0:
+                    valid_mask[i] = False
+                elif len(keep) < len(eidxs):
+                    scores[i, pid_to_col[qp]] = d_img[i, keep].min()
         hib = False
     elif method in ("proto", "asnorm"):
         protos = np.empty((len(unique_pids), e_feats.shape[1]), dtype=np.float32)
         for j, pid in enumerate(unique_pids):
-            protos[j] = e_feats[e_pids == pid].mean(axis=0)
+            protos[j] = e_feats[pid_to_eidxs[int(pid)]].mean(axis=0)
         protos = l2_normalize(protos)
         if method == "proto":
             scores = cosine_distance_matrix(q_feats, protos)
@@ -172,6 +195,26 @@ def score_partition_targets(
             z_p = (sim - p_mu[None, :]) / p_sd[None, :]
             scores = 0.5 * (z_q + z_p)
             hib = True
+        if q_pids is not None and q_cams is not None and e_cams is not None:
+            for i in range(len(q_feats)):
+                qp = int(q_pids[i])
+                if qp not in pid_to_col:
+                    continue
+                eidxs = pid_to_eidxs[qp]
+                keep = eidxs[e_cams[eidxs] != q_cams[i]]
+                if len(keep) == 0:
+                    valid_mask[i] = False
+                elif len(keep) < len(eidxs):
+                    sub_proto = l2_normalize(e_feats[keep].mean(axis=0, keepdims=True))
+                    col = pid_to_col[qp]
+                    if method == "proto":
+                        scores[i, col] = float(1.0 - (q_feats[i] @ sub_proto[0]))
+                    else:
+                        sub_mu, sub_sd = compute_asnorm_stats(sub_proto, cohort_vecs, k=ASNORM_K)
+                        s_val = float(q_feats[i] @ sub_proto[0])
+                        z_q = (s_val - float(q_cohort_mu[i])) / float(q_cohort_sd[i])
+                        z_p = (s_val - float(sub_mu[0])) / float(sub_sd[0])
+                        scores[i, col] = 0.5 * (z_q + z_p)
     elif method == "evm_savg":
         if evm_k is None or evm_lam is None:
             assert cohort_vecs is not None
@@ -182,7 +225,18 @@ def score_partition_targets(
         psi = np.exp(-((d_img / lams[None, :]) ** ks[None, :]))
         scores = np.empty((len(q_feats), len(unique_pids)), dtype=np.float32)
         for j, pid in enumerate(unique_pids):
-            scores[:, j] = psi[:, e_pids == pid].mean(axis=1)
+            scores[:, j] = psi[:, pid_to_eidxs[int(pid)]].mean(axis=1)
+        if q_pids is not None and q_cams is not None and e_cams is not None:
+            for i in range(len(q_feats)):
+                qp = int(q_pids[i])
+                if qp not in pid_to_col:
+                    continue
+                eidxs = pid_to_eidxs[qp]
+                keep = eidxs[e_cams[eidxs] != q_cams[i]]
+                if len(keep) == 0:
+                    valid_mask[i] = False
+                elif len(keep) < len(eidxs):
+                    scores[i, pid_to_col[qp]] = psi[i, keep].mean()
         hib = True
     else:
         raise ValueError(method)
@@ -195,7 +249,7 @@ def score_partition_targets(
     top2 = scores[rows, top2_idx]
     pred_pid = unique_pids[top1_idx]
     elapsed_ms = (time.perf_counter() - t0) * 1000.0 / max(1, len(q_feats))
-    return top1, top2, pred_pid, hib, elapsed_ms
+    return top1, top2, pred_pid, hib, elapsed_ms, valid_mask
 
 
 def eval_with_rule(
@@ -329,7 +383,7 @@ def build_val_pools(
 
         # Single combined call for known + stranger queries against enrolled set
         all_q = np.concatenate([kq_arr, sq_arr])
-        t1, t2, pred, hib, ms = score_partition_targets(
+        t1, t2, pred, hib, ms, _ = score_partition_targets(
             method=method,
             q_feats=val_feats[all_q],
             e_feats=val_feats[e_arr],
@@ -552,7 +606,7 @@ def run_posthoc_mode() -> None:
                 sq_arr = np.where(np.isin(q_pids, list(stranger_pids)))[0]
                 all_q = np.concatenate([kq_arr, sq_arr])
 
-                t1, t2, pred, hib, ms = score_partition_targets(
+                t1, t2, pred, hib, ms, valid_mask = score_partition_targets(
                     method=cfg["method"],
                     q_feats=q_feats[all_q],
                     e_feats=g_feats[e_arr],
@@ -563,11 +617,16 @@ def run_posthoc_mode() -> None:
                     cohort_vecs=cohort_vecs,
                     evm_alpha=float(cfg["alpha"]),
                     evm_tau=int(cfg["tau"]),
+                    q_pids=q_pids[all_q],
+                    q_cams=q_cams[all_q],
+                    e_cams=g_cams[e_arr],
                 )
                 nk = len(kq_arr)
-                k_corr = pred[:nk] == q_pids[kq_arr]
-                fixed_rows.append(eval_with_rule(t1[:nk], t2[:nk], k_corr, t1[nk:], t2[nk:], t_fixed, hib, margin=float(cfg["margin"]), nndr_max=cfg["nndr_max"]))
-                aware_rows.append(eval_with_rule(t1[:nk], t2[:nk], k_corr, t1[nk:], t2[nk:], t_aware, hib, margin=float(cfg["margin"]), nndr_max=cfg["nndr_max"]))
+                kv = valid_mask[:nk]
+                sv = valid_mask[nk:]
+                k_corr = pred[:nk][kv] == q_pids[kq_arr][kv]
+                fixed_rows.append(eval_with_rule(t1[:nk][kv], t2[:nk][kv], k_corr, t1[nk:][sv], t2[nk:][sv], t_fixed, hib, margin=float(cfg["margin"]), nndr_max=cfg["nndr_max"]))
+                aware_rows.append(eval_with_rule(t1[:nk][kv], t2[:nk][kv], k_corr, t1[nk:][sv], t2[nk:][sv], t_aware, hib, margin=float(cfg["margin"]), nndr_max=cfg["nndr_max"]))
                 ms_list.append(ms)
 
             results[mid]["fixed_100_thr"][str(n_targets)] = {"thr": t_fixed, "cpu_ms": round(float(np.mean(ms_list)), 4), "summary": summarize(fixed_rows)}
@@ -581,7 +640,8 @@ def run_posthoc_mode() -> None:
             )
 
     out = {
-        "label": "POST-HOC OFFICIAL TEST EVALUATION (secondary to frozen-model Phase 5)",
+        "label": "POST-HOC OFFICIAL TEST EVALUATION (secondary to frozen-model Phase 5; same-ID same-camera masked)",
+        "same_id_same_cam_masked": True,
         "computer": platform.node(),
         "seeds": TEST_SEEDS,
         "target_counts": TEST_N_GRID,
