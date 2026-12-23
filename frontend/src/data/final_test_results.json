@@ -1,0 +1,539 @@
+{
+  "computer": "Adarsh__Pradeep (Windows-10-10.0.26300-SP0, AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD)",
+  "partition_seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "enroll_per_id": 3,
+  "num_strangers": 150,
+  "query_images": 3368,
+  "gallery_images_incl_0000": 15913,
+  "distractors_0000": 2798,
+  "models": {
+    "baseline": {
+      "frozen_threshold": 0.18,
+      "extract_time_query_s": 55.03,
+      "extract_time_gallery_s": 266.95,
+      "closed_set_test": {
+        "rank1": 0.147268,
+        "mAP": 0.044617,
+        "valid_queries": 3368,
+        "skipped_queries": 0
+      },
+      "open_set_by_targets": {
+        "25": {
+          "summary": {
+            "strangers_accepted": {
+              "mean": 0.011466,
+              "std": 0.007071,
+              "min": 0.005935,
+              "max": 0.021472
+            },
+            "known_rejected": {
+              "mean": 0.969789,
+              "std": 0.01838,
+              "min": 0.953704,
+              "max": 1.0
+            },
+            "wrong_name": {
+              "mean": 0.003604,
+              "std": 0.008058,
+              "min": 0.0,
+              "max": 0.018018
+            }
+          },
+          "partitions": [
+            {
+              "seed": 101,
+              "n_enrolled": 25,
+              "n_strangers": 150,
+              "strangers_accepted": 0.007575757575757576,
+              "known_rejected": 1.0,
+              "wrong_name": 0.0,
+              "stranger_queries": 660,
+              "known_queries": 113
+            },
+            {
+              "seed": 102,
+              "n_enrolled": 25,
+              "n_strangers": 150,
+              "strangers_accepted": 0.005934718100890208,
+              "known_rejected": 0.9537037037037037,
+              "wrong_name": 0.0,
+              "stranger_queries": 674,
+              "known_queries": 108
+            },
+            {
+              "seed": 103,
+              "n_enrolled": 25,
+              "n_strangers": 150,
+              "strangers_accepted": 0.01636904761904762,
+              "known_rejected": 0.957983193277311,
+              "wrong_name": 0.0,
+              "stranger_queries": 672,
+              "known_queries": 119
+            },
+            {
+              "seed": 104,
+              "n_enrolled": 25,
+              "n_strangers": 150,
+              "strangers_accepted": 0.02147239263803681,
+              "known_rejected": 0.972972972972973,
+              "wrong_name": 0.018018018018018018,
+              "stranger_queries": 652,
+              "known_queries": 111
+            },
+            {
+              "seed": 105,
+              "n_enrolled": 25,
+              "n_strangers": 150,
+              "strangers_accepted": 0.005979073243647235,
+              "known_rejected": 0.9642857142857143,
+              "wrong_name": 0.0,
+              "stranger_queries": 669,
+              "known_queries": 112
+            }
+          ]
+        },
+        "100": {
+          "summary": {
+            "strangers_accepted": {
+              "mean": 0.030706,
+              "std": 0.007844,
+              "min": 0.020679,
+              "max": 0.041096
+            },
+            "known_rejected": {
+              "mean": 0.949072,
+              "std": 0.012072,
+              "min": 0.934537,
+              "max": 0.959368
+            },
+            "wrong_name": {
+              "mean": 0.021437,
+              "std": 0.008137,
+              "min": 0.013544,
+              "max": 0.032184
+            }
+          },
+          "partitions": [
+            {
+              "seed": 101,
+              "n_enrolled": 100,
+              "n_strangers": 150,
+              "strangers_accepted": 0.0206794682422452,
+              "known_rejected": 0.9373549883990719,
+              "wrong_name": 0.027842227378190254,
+              "stranger_queries": 677,
+              "known_queries": 431
+            },
+            {
+              "seed": 102,
+              "n_enrolled": 100,
+              "n_strangers": 150,
+              "strangers_accepted": 0.035346097201767304,
+              "known_rejected": 0.9577777777777777,
+              "wrong_name": 0.015555555555555555,
+              "stranger_queries": 679,
+              "known_queries": 450
+            },
+            {
+              "seed": 103,
+              "n_enrolled": 100,
+              "n_strangers": 150,
+              "strangers_accepted": 0.026865671641791045,
+              "known_rejected": 0.9345372460496614,
+              "wrong_name": 0.01805869074492099,
+              "stranger_queries": 670,
+              "known_queries": 443
+            },
+            {
+              "seed": 104,
+              "n_enrolled": 100,
+              "n_strangers": 150,
+              "strangers_accepted": 0.0410958904109589,
+              "known_rejected": 0.9563218390804598,
+              "wrong_name": 0.03218390804597701,
+              "stranger_queries": 657,
+              "known_queries": 435
+            },
+            {
+              "seed": 105,
+              "n_enrolled": 100,
+              "n_strangers": 150,
+              "strangers_accepted": 0.029542097488921712,
+              "known_rejected": 0.9593679458239278,
+              "wrong_name": 0.013544018058690745,
+              "stranger_queries": 677,
+              "known_queries": 443
+            }
+          ]
+        },
+        "600": {
+          "summary": {
+            "strangers_accepted": {
+              "mean": 0.100838,
+              "std": 0.011675,
+              "min": 0.090504,
+              "max": 0.12012
+            },
+            "known_rejected": {
+              "mean": 0.88516,
+              "std": 0.005311,
+              "min": 0.877173,
+              "max": 0.890678
+            },
+            "wrong_name": {
+              "mean": 0.091947,
+              "std": 0.004593,
+              "min": 0.08611,
+              "max": 0.097884
+            }
+          },
+          "partitions": [
+            {
+              "seed": 101,
+              "n_enrolled": 600,
+              "n_strangers": 150,
+              "strangers_accepted": 0.09319526627218935,
+              "known_rejected": 0.8835024426907178,
+              "wrong_name": 0.09470124013528748,
+              "stranger_queries": 676,
+              "known_queries": 2661
+            },
+            {
+              "seed": 102,
+              "n_enrolled": 600,
+              "n_strangers": 150,
+              "strangers_accepted": 0.1021021021021021,
+              "known_rejected": 0.8891377379619261,
+              "wrong_name": 0.08921239268383725,
+              "stranger_queries": 666,
+              "known_queries": 2679
+            },
+            {
+              "seed": 103,
+              "n_enrolled": 600,
+              "n_strangers": 150,
+              "strangers_accepted": 0.12012012012012012,
+              "known_rejected": 0.8906776488206665,
+              "wrong_name": 0.0861100711344066,
+              "stranger_queries": 666,
+              "known_queries": 2671
+            },
+            {
+              "seed": 104,
+              "n_enrolled": 600,
+              "n_strangers": 150,
+              "strangers_accepted": 0.09826589595375723,
+              "known_rejected": 0.8771730914588057,
+              "wrong_name": 0.09788359788359788,
+              "stranger_queries": 692,
+              "known_queries": 2646
+            },
+            {
+              "seed": 105,
+              "n_enrolled": 600,
+              "n_strangers": 150,
+              "strangers_accepted": 0.09050445103857567,
+              "known_rejected": 0.8853073463268366,
+              "wrong_name": 0.09182908545727136,
+              "stranger_queries": 674,
+              "known_queries": 2668
+            }
+          ]
+        }
+      }
+    },
+    "trained_onnx": {
+      "frozen_threshold": 0.434,
+      "extract_time_query_s": 55.35,
+      "extract_time_gallery_s": 248.4,
+      "closed_set_test": {
+        "rank1": 0.894299,
+        "mAP": 0.757527,
+        "valid_queries": 3368,
+        "skipped_queries": 0
+      },
+      "open_set_by_targets": {
+        "25": {
+          "summary": {
+            "strangers_accepted": {
+              "mean": 0.003924,
+              "std": 0.002319,
+              "min": 0.001488,
+              "max": 0.007576
+            },
+            "known_rejected": {
+              "mean": 0.419733,
+              "std": 0.087827,
+              "min": 0.268519,
+              "max": 0.495495
+            },
+            "wrong_name": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            }
+          },
+          "partitions": [
+            {
+              "seed": 101,
+              "n_enrolled": 25,
+              "n_strangers": 150,
+              "strangers_accepted": 0.007575757575757576,
+              "known_rejected": 0.46017699115044247,
+              "wrong_name": 0.0,
+              "stranger_queries": 660,
+              "known_queries": 113
+            },
+            {
+              "seed": 102,
+              "n_enrolled": 25,
+              "n_strangers": 150,
+              "strangers_accepted": 0.002967359050445104,
+              "known_rejected": 0.26851851851851855,
+              "wrong_name": 0.0,
+              "stranger_queries": 674,
+              "known_queries": 108
+            },
+            {
+              "seed": 103,
+              "n_enrolled": 25,
+              "n_strangers": 150,
+              "strangers_accepted": 0.001488095238095238,
+              "known_rejected": 0.4369747899159664,
+              "wrong_name": 0.0,
+              "stranger_queries": 672,
+              "known_queries": 119
+            },
+            {
+              "seed": 104,
+              "n_enrolled": 25,
+              "n_strangers": 150,
+              "strangers_accepted": 0.004601226993865031,
+              "known_rejected": 0.4954954954954955,
+              "wrong_name": 0.0,
+              "stranger_queries": 652,
+              "known_queries": 111
+            },
+            {
+              "seed": 105,
+              "n_enrolled": 25,
+              "n_strangers": 150,
+              "strangers_accepted": 0.0029895366218236174,
+              "known_rejected": 0.4375,
+              "wrong_name": 0.0,
+              "stranger_queries": 669,
+              "known_queries": 112
+            }
+          ]
+        },
+        "100": {
+          "summary": {
+            "strangers_accepted": {
+              "mean": 0.019347,
+              "std": 0.007157,
+              "min": 0.007386,
+              "max": 0.02651
+            },
+            "known_rejected": {
+              "mean": 0.437256,
+              "std": 0.016651,
+              "min": 0.417633,
+              "max": 0.462754
+            },
+            "wrong_name": {
+              "mean": 0.00136,
+              "std": 0.001242,
+              "min": 0.0,
+              "max": 0.00232
+            }
+          },
+          "partitions": [
+            {
+              "seed": 101,
+              "n_enrolled": 100,
+              "n_strangers": 150,
+              "strangers_accepted": 0.022156573116691284,
+              "known_rejected": 0.4176334106728538,
+              "wrong_name": 0.002320185614849188,
+              "stranger_queries": 677,
+              "known_queries": 431
+            },
+            {
+              "seed": 102,
+              "n_enrolled": 100,
+              "n_strangers": 150,
+              "strangers_accepted": 0.026509572901325478,
+              "known_rejected": 0.4288888888888889,
+              "wrong_name": 0.0022222222222222222,
+              "stranger_queries": 679,
+              "known_queries": 450
+            },
+            {
+              "seed": 103,
+              "n_enrolled": 100,
+              "n_strangers": 150,
+              "strangers_accepted": 0.020895522388059702,
+              "known_rejected": 0.46275395033860045,
+              "wrong_name": 0.0,
+              "stranger_queries": 670,
+              "known_queries": 443
+            },
+            {
+              "seed": 104,
+              "n_enrolled": 100,
+              "n_strangers": 150,
+              "strangers_accepted": 0.0197869101978691,
+              "known_rejected": 0.43908045977011495,
+              "wrong_name": 0.0,
+              "stranger_queries": 657,
+              "known_queries": 435
+            },
+            {
+              "seed": 105,
+              "n_enrolled": 100,
+              "n_strangers": 150,
+              "strangers_accepted": 0.007385524372230428,
+              "known_rejected": 0.43792325056433407,
+              "wrong_name": 0.002257336343115124,
+              "stranger_queries": 677,
+              "known_queries": 443
+            }
+          ]
+        },
+        "600": {
+          "summary": {
+            "strangers_accepted": {
+              "mean": 0.084564,
+              "std": 0.01769,
+              "min": 0.060831,
+              "max": 0.10961
+            },
+            "known_rejected": {
+              "mean": 0.391457,
+              "std": 0.006053,
+              "min": 0.383725,
+              "max": 0.398353
+            },
+            "wrong_name": {
+              "mean": 0.026044,
+              "std": 0.004068,
+              "min": 0.02165,
+              "max": 0.032319
+            }
+          },
+          "partitions": [
+            {
+              "seed": 101,
+              "n_enrolled": 600,
+              "n_strangers": 150,
+              "strangers_accepted": 0.08875739644970414,
+              "known_rejected": 0.38895152198421645,
+              "wrong_name": 0.03231867718902668,
+              "stranger_queries": 676,
+              "known_queries": 2661
+            },
+            {
+              "seed": 102,
+              "n_enrolled": 600,
+              "n_strangers": 150,
+              "strangers_accepted": 0.08558558558558559,
+              "known_rejected": 0.3837252706233669,
+              "wrong_name": 0.021649869354236656,
+              "stranger_queries": 666,
+              "known_queries": 2679
+            },
+            {
+              "seed": 103,
+              "n_enrolled": 600,
+              "n_strangers": 150,
+              "strangers_accepted": 0.10960960960960961,
+              "known_rejected": 0.39835267690003745,
+              "wrong_name": 0.027330587794833397,
+              "stranger_queries": 666,
+              "known_queries": 2671
+            },
+            {
+              "seed": 104,
+              "n_enrolled": 600,
+              "n_strangers": 150,
+              "strangers_accepted": 0.07803468208092486,
+              "known_rejected": 0.3968253968253968,
+              "wrong_name": 0.023809523809523808,
+              "stranger_queries": 692,
+              "known_queries": 2646
+            },
+            {
+              "seed": 105,
+              "n_enrolled": 600,
+              "n_strangers": 150,
+              "strangers_accepted": 0.06083086053412463,
+              "known_rejected": 0.3894302848575712,
+              "wrong_name": 0.025112443778110945,
+              "stranger_queries": 674,
+              "known_queries": 2668
+            }
+          ]
+        }
+      },
+      "five_failures": [
+        {
+          "index": 1,
+          "type": "accepted_stranger",
+          "query": "1074_c1s5_007861_00.jpg",
+          "pred": "1247_c2s3_014182_01.jpg",
+          "pred_dist": 0.251654,
+          "true": null,
+          "true_dist": null,
+          "image_file": "_private/failures/failure_1_accepted_stranger.png"
+        },
+        {
+          "index": 2,
+          "type": "accepted_stranger",
+          "query": "0878_c5s2_109502_00.jpg",
+          "pred": "0531_c4s3_002598_01.jpg",
+          "pred_dist": 0.252059,
+          "true": null,
+          "true_dist": null,
+          "image_file": "_private/failures/failure_2_accepted_stranger.png"
+        },
+        {
+          "index": 3,
+          "type": "rejected_known",
+          "query": "0538_c5s1_152995_00.jpg",
+          "pred": "0867_c2s2_105607_01.jpg",
+          "pred_dist": 0.608754,
+          "true": "0538_c1s3_005521_07.jpg",
+          "true_dist": 1.125893,
+          "image_file": "_private/failures/failure_3_rejected_known.png"
+        },
+        {
+          "index": 4,
+          "type": "rejected_known",
+          "query": "1174_c5s3_005343_00.jpg",
+          "pred": "1067_c2s2_139602_04.jpg",
+          "pred_dist": 0.533286,
+          "true": "1174_c4s5_045085_01.jpg",
+          "true_dist": 1.041646,
+          "image_file": "_private/failures/failure_4_rejected_known.png"
+        },
+        {
+          "index": 5,
+          "type": "wrong_name",
+          "query": "1013_c3s2_130544_00.jpg",
+          "pred": "1199_c4s5_037985_07.jpg",
+          "pred_dist": 0.254108,
+          "true": "1013_c2s2_127927_07.jpg",
+          "true_dist": 0.432108,
+          "image_file": "_private/failures/failure_5_wrong_name.png"
+        }
+      ]
+    }
+  }
+}
