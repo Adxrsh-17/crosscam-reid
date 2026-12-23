@@ -108,3 +108,48 @@ def test_open_set_metrics_and_calibration():
     # Quantile calibration at 0.05 returns a valid float <= min or interpolated.
     t = calibrate_threshold(pools.stranger_best_distances, target_far=0.5)
     assert t == pytest.approx(0.45)
+
+
+def test_open_set_threshold_boundary_is_inclusive():
+    """Exact equality (distance == threshold) must be accepted (<=, not <)."""
+    pools = OpenSetPools(
+        known_best_distances=np.array([0.4340]),
+        known_top1_correct=np.array([True]),
+        stranger_best_distances=np.array([0.4340]),
+        num_skipped_known_queries=0,
+    )
+    m = compute_open_set_metrics(pools, threshold=0.4340)
+    assert m.strangers_accepted == pytest.approx(1.0)
+    assert m.known_rejected == pytest.approx(0.0)
+    assert m.wrong_name == pytest.approx(0.0)
+
+
+def test_store_rejects_mismatched_model_version(tmp_path):
+    """GalleryStore must reject mixed model versions on startup and during search."""
+    import sqlite3
+    import sys
+    from pathlib import Path
+    from PIL import Image
+
+    ms_dir = str(Path(__file__).resolve().parent.parent / "model_service")
+    if ms_dir not in sys.path:
+        sys.path.insert(0, ms_dir)
+    from store import GalleryStore, ModelVersionMismatchError
+
+    store_v1 = GalleryStore(tmp_path, model_version="model_v1")
+    img = Image.new("RGB", (128, 256), (120, 60, 40))
+    vec = np.zeros(512, dtype=np.float32)
+    vec[0] = 1.0
+    store_v1.add_target("person_a", [(img, vec, "abc123")])
+
+    # Startup check must refuse a different model version.
+    with pytest.raises(ModelVersionMismatchError):
+        GalleryStore(tmp_path, model_version="model_v2")
+
+    # Search-time check must also catch a mismatched row even on an already-open store.
+    conn = sqlite3.connect(str(tmp_path / "reid.db"))
+    conn.execute("UPDATE embeddings SET model_version = 'model_v2';")
+    conn.commit()
+    conn.close()
+    with pytest.raises(ModelVersionMismatchError):
+        store_v1.search(vec, top_k=5)

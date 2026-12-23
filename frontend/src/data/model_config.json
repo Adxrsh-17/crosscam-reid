@@ -1,0 +1,19 @@
+{
+  "model_version": "osnet_x1_0_s42_ep60",
+  "distance_limit": 0.4340,
+  "distance": "cosine",
+  "input_size": [128, 256],
+  "mean": [0.485, 0.456, 0.406],
+  "std": [0.229, 0.224, 0.225],
+  "placeholder": false,
+  "calibration": {
+    "split": "validation_only (150 IDs from bounding_box_train)",
+    "protocol": "20 partitions x (100 enrolled x 3 images, 50 strangers), min distance, cross-camera",
+    "target_far": 0.05,
+    "val_strangers_accepted": 0.0501,
+    "val_known_rejected": 0.4057,
+    "val_wrong_name": 0.0205,
+    "baseline_distance_limit_5pct_far": 0.1800
+  },
+  "notes": "Frozen OSNet x1.0 fine-tuned on 601 Market-1501 train IDs (seed 42, epoch 60 best val mAP=85.50%, Rank-1=93.73%)."
+}

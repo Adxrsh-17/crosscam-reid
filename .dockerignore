@@ -5,7 +5,7 @@ _private/
 
 # Datasets and archives
 Market-1501*/
-data/
+/data/
 datasets/
 *.zip
 *.tar

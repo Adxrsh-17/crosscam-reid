@@ -1,0 +1,84 @@
+{
+  "split": "validation_only (150 IDs from bounding_box_train)",
+  "checkpoint": "checkpoints\\osnet_x1_0_s42_best.pt",
+  "checkpoint_epoch": 60,
+  "seed": 42,
+  "baseline": {
+    "name": "Baseline OSNet x1.0 (no training)",
+    "device": "cuda",
+    "ms_per_image": 4.3,
+    "closed_set_val": {
+      "rank1": 0.215054,
+      "mAP": 0.103757,
+      "valid_queries": 558,
+      "skipped_queries": 0,
+      "gallery_size": 1828
+    },
+    "open_set_val_20_partitions": {
+      "1%": {
+        "threshold": 0.156514,
+        "strangers_accepted": 0.010008,
+        "known_rejected": 0.979063,
+        "wrong_name": 0.00986,
+        "num_stranger_queries": 15787,
+        "num_known_queries": 25457
+      },
+      "5%": {
+        "threshold": 0.180013,
+        "strangers_accepted": 0.050041,
+        "known_rejected": 0.9212,
+        "wrong_name": 0.047217,
+        "num_stranger_queries": 15787,
+        "num_known_queries": 25457
+      },
+      "10%": {
+        "threshold": 0.194013,
+        "strangers_accepted": 0.100019,
+        "known_rejected": 0.847625,
+        "wrong_name": 0.097223,
+        "num_stranger_queries": 15787,
+        "num_known_queries": 25457
+      }
+    },
+    "skipped_known_queries_open_set": 476
+  },
+  "trained": {
+    "name": "Trained OSNet x1.0 (epoch 60)",
+    "device": "cuda",
+    "ms_per_image": 3.94,
+    "closed_set_val": {
+      "rank1": 0.937276,
+      "mAP": 0.85501,
+      "valid_queries": 558,
+      "skipped_queries": 0,
+      "gallery_size": 1828
+    },
+    "open_set_val_20_partitions": {
+      "1%": {
+        "threshold": 0.305795,
+        "strangers_accepted": 0.010135,
+        "known_rejected": 0.821503,
+        "wrong_name": 0.007935,
+        "num_stranger_queries": 15787,
+        "num_known_queries": 25457
+      },
+      "5%": {
+        "threshold": 0.434032,
+        "strangers_accepted": 0.050105,
+        "known_rejected": 0.405704,
+        "wrong_name": 0.020505,
+        "num_stranger_queries": 15787,
+        "num_known_queries": 25457
+      },
+      "10%": {
+        "threshold": 0.496992,
+        "strangers_accepted": 0.100019,
+        "known_rejected": 0.232313,
+        "wrong_name": 0.028597,
+        "num_stranger_queries": 15787,
+        "num_known_queries": 25457
+      }
+    },
+    "skipped_known_queries_open_set": 476
+  }
+}
