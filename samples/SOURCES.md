@@ -1,21 +1,18 @@
-# Sample Images Sources
+# Demo Sample Image Sources
 
-All demo images in this folder are **original synthetic images generated specifically for this repository** using Google Nano Banana (AI image generator). They depict fictional people only — **no real individuals, no copyrighted stock photos, and no Market-1501 images are included.**
+All four demo images in `samples/` are **self-taken photographs of personal objects** captured by the author (no Market-1501 images, no AI-generated images, and no real people). Backgrounds were cleaned for clear single-object framing and saved as RGB JPEGs (`quality=92`, max side `1280 px`).
 
-| File | Resolution / Size | Role | Description | Source / License |
-|---|---|---|---|---|
-| `person_a_enrol_front.jpg` | 576×1024 (153 KB) | Enrol target `person_a` | Synthetic adult in crimson-red windbreaker, white tee, indigo jeans, white sneakers, black backpack — front view, concrete sidewalk | Self-generated synthetic image (Nano Banana); free for demo use in this repo |
-| `person_a_enrol_side.jpg` | 576×1024 (159 KB) | Enrol target `person_a` | Same synthetic identity/outfit — three-quarter side view, stone-tiled courtyard | Self-generated synthetic image (Nano Banana); free for demo use in this repo |
-| `person_a_query_rear.jpg` | 576×1024 (185 KB) | Known query (`person_a`) | Same synthetic identity/outfit — rear three-quarter angle walking away, asphalt park path | Self-generated synthetic image (Nano Banana); free for demo use in this repo |
-| `person_b_stranger.jpg` | 576×1024 (180 KB) | Stranger query (`new`) | Different synthetic adult in sage-green hoodie, khaki cargo trousers, brown boots, yellow tote — brick plaza | Self-generated synthetic image (Nano Banana); free for demo use in this repo |
+| File | Subject | Size | Role |
+|---|---|---:|---|
+| `laptop_enrol_front.jpg` | Lenovo LOQ laptop — front view | `1280×960` (`121 KB`) | Enrol target `laptop` (view 1) |
+| `laptop_enrol_side.jpg` | Lenovo LOQ laptop — side view | `1280×960` (`60 KB`) | Enrol target `laptop` (view 2) |
+| `laptop_query_rear.jpg` | Lenovo LOQ laptop — rear view | `1280×960` (`75 KB`) | Known query (`d=0.3882` min) |
+| `speaker_stranger.jpg` | Portable Bluetooth speaker (blue LED) | `960×1280` (`39 KB`) | Unknown/stranger query (`d=0.6877` min) |
 
-## Verified Results on Shipped `model_service/model.onnx` (`distance_limit = 0.4340`)
+## Verified Distances (`model_service/model.onnx`, `thr=0.4340`)
 
-Measured with exact serving preprocessing (Pillow bilinear resize to `128×256`, ImageNet mean/std, L2-normalized cosine distance `1 - dot(a, b)`), after enrolling `person_a_enrol_front.jpg` + `person_a_enrol_side.jpg` as `person_a`:
+Measured with the shipped CPU ONNX model and exact `model_service/inference.py` preprocessing (`128×256` bilinear RGB, ImageNet normalization, L2-normalized 512-d embeddings, cosine distance `1 - dot(a, b)`):
 
-| Query Image | Distance vs front | Distance vs side | Min Distance | Decision (`thr = 0.4340`) | Expected |
-|---|---:|---:|---:|---|---|
-| `person_a_query_rear.jpg` | `0.2884` | `0.2575` | **`0.2575`** | **`known`** | `known` |
-| `person_b_stranger.jpg` | `0.7159` | `0.7577` | **`0.7159`** | **`new`** | `new` |
-
-*(Additional reference distances: enrol front vs side = `0.1201`; rear A vs stranger B = `0.6515`.)*
+- `laptop_enrol_front.jpg` vs `laptop_enrol_side.jpg`: **`0.4683`**
+- `laptop_query_rear.jpg` vs enrolled `laptop` (`front`: `0.4768`, `side`: `0.3882`) → min **`0.3882 <= 0.4340` → `known`**
+- `speaker_stranger.jpg` vs enrolled `laptop` (`front`: `0.6877`, `side`: `0.7108`) → min **`0.6877 > 0.4340` → `new`**
