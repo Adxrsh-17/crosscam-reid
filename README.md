@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/diagrams/banner.png" alt="crosscam-reid — Open-set re-identification that can say new" width="100%"/>
+<img src="docs/diagrams/banner.svg" alt="crosscam-reid — Open-set cross-camera person re-identification" width="100%"/>
 
 <br/>
 

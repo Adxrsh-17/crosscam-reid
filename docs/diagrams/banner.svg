@@ -1,0 +1,308 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="crosscam-reid: Open-set cross-camera person re-identification">
+  <defs>
+    <!-- Canvas & subtle lighting gradients -->
+    <radialGradient id="bg-grad" cx="72%" cy="42%" r="72%">
+      <stop offset="0%" stop-color="#132033"/>
+      <stop offset="55%" stop-color="#0D1420"/>
+      <stop offset="100%" stop-color="#090E16"/>
+    </radialGradient>
+
+    <linearGradient id="accent-teal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14B8A6"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+
+    <linearGradient id="divider-v" gradientUnits="userSpaceOnUse" x1="546" y1="36" x2="546" y2="324">
+      <stop offset="0%" stop-color="#1E293B" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#334155" stop-opacity="0.75"/>
+      <stop offset="80%" stop-color="#334155" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#1E293B" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="gate-line" gradientUnits="userSpaceOnUse" x1="820" y1="74" x2="820" y2="276">
+      <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.15"/>
+      <stop offset="22%" stop-color="#2DD4BF" stop-opacity="0.72"/>
+      <stop offset="72%" stop-color="#FB7185" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#F43F5E" stop-opacity="0.15"/>
+    </linearGradient>
+
+    <linearGradient id="fov-left" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#14B8A6" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="fov-top" x1="100%" y1="50%" x2="0%" y2="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="fov-bot" x1="100%" y1="50%" x2="0%" y2="50%">
+      <stop offset="0%" stop-color="#FB7185" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#FB7185" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="scale-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14B8A6"/>
+      <stop offset="49%" stop-color="#38BDF8"/>
+      <stop offset="51%" stop-color="#FB7185"/>
+      <stop offset="100%" stop-color="#F43F5E" stop-opacity="0.45"/>
+    </linearGradient>
+
+    <!-- Subtle view tint gradients for cross-camera mood -->
+    <linearGradient id="cam1-bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#111C2C"/>
+      <stop offset="100%" stop-color="#0B121D"/>
+    </linearGradient>
+    <linearGradient id="cam2-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F1F2E"/>
+      <stop offset="100%" stop-color="#0A131E"/>
+    </linearGradient>
+    <linearGradient id="cam3-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1B1520"/>
+      <stop offset="100%" stop-color="#0E0E17"/>
+    </linearGradient>
+
+    <!-- Subtle dot coordinate grid -->
+    <pattern id="dot-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#94A3B8" fill-opacity="0.07"/>
+    </pattern>
+
+    <!-- Minimal ambient glow filter for matched arc & dot -->
+    <filter id="soft-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- ==================== 1. BACKGROUND & FOV LAYER ==================== -->
+  <g id="layer-bg">
+    <rect x="0.5" y="0.5" width="1199" height="359" rx="18" fill="url(#bg-grad)" stroke="#1E293B" stroke-width="1"/>
+    <rect x="1" y="1" width="1198" height="358" rx="17.5" fill="url(#dot-grid)"/>
+
+    <!-- Subtle camera FOV cones behind right schematic -->
+    <polygon points="650,180 865,68 865,292" fill="url(#fov-left)"/>
+    <polygon points="945,108 775,54 775,168" fill="url(#fov-top)"/>
+    <polygon points="945,254 775,198 775,310" fill="url(#fov-bot)"/>
+
+    <!-- Subtle coordinate crosshairs -->
+    <g stroke="#334155" stroke-width="0.8" stroke-opacity="0.45">
+      <line x1="560" y1="36" x2="572" y2="36"/><line x1="566" y1="30" x2="566" y2="42"/>
+      <line x1="1154" y1="324" x2="1166" y2="324"/><line x1="1160" y1="318" x2="1160" y2="330"/>
+      <line x1="560" y1="324" x2="572" y2="324"/><line x1="566" y1="318" x2="566" y2="330"/>
+    </g>
+
+    <!-- Soft center column divider -->
+    <line x1="546" y1="36" x2="546" y2="324" stroke="url(#divider-v)" stroke-width="1"/>
+  </g>
+
+  <!-- ==================== 2. LEFT COLUMN: IDENTITY & COPY ==================== -->
+  <g id="layer-identity">
+    <!-- Eyebrow -->
+    <circle cx="58" cy="60" r="3.5" fill="#14B8A6"/>
+    <text x="69" y="64" fill="#94A3B8" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" letter-spacing="1.8" font-weight="600">OPEN-SET · CROSS-CAMERA RE-ID</text>
+
+    <!-- Subtle task pill -->
+    <rect x="424" y="48" width="90" height="22" rx="11" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+    <text x="469" y="63" text-anchor="middle" fill="#64748B" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.8">TASK CV-3</text>
+
+    <!-- Display title (no cursor) -->
+    <text x="54" y="128" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="54" font-weight="750" letter-spacing="-1.6">crosscam-reid</text>
+
+    <!-- Tagline (max 2 lines) -->
+    <text x="56" y="166" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="19.5" font-weight="400" letter-spacing="-0.2">Seen before? Re-identification that</text>
+    <text x="56" y="192" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="19.5" font-weight="400" letter-spacing="-0.2">knows when to say <tspan fill="#2DD4BF" font-weight="600">“new.”</tspan></text>
+
+    <!-- One-line workflow micro-copy -->
+    <text x="56" y="226" fill="#64748B" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="12.5" font-weight="450">Enrol 1–5 views  ·  Query another camera  ·  Match top-5 or reject unseen</text>
+
+    <!-- Subtle verified latency/benchmark pill -->
+    <rect x="56" y="242" width="236" height="22" rx="11" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+    <text x="174" y="257" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" letter-spacing="0.3">Market-1501 · ~24–30 ms/img CPU</text>
+  </g>
+
+  <!-- ==================== 3. LEFT COLUMN: VERIFIED KPI FOOTER ==================== -->
+  <g id="layer-kpis">
+    <line x1="56" y1="280" x2="514" y2="280" stroke="#1E293B" stroke-width="1"/>
+
+    <!-- Col 1: Rank-1 -->
+    <text x="56" y="308" fill="#F8FAFC" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="21" font-weight="700" letter-spacing="-0.5">89.43%</text>
+    <text x="56" y="326" fill="#64748B" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="1.0">RANK-1</text>
+
+    <line x1="168" y1="292" x2="168" y2="328" stroke="#1E293B" stroke-width="1"/>
+
+    <!-- Col 2: mAP -->
+    <text x="184" y="308" fill="#F8FAFC" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="21" font-weight="700" letter-spacing="-0.5">75.75%</text>
+    <text x="184" y="326" fill="#64748B" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="1.0">mAP</text>
+
+    <line x1="292" y1="292" x2="292" y2="328" stroke="#1E293B" stroke-width="1"/>
+
+    <!-- Col 3: Threshold -->
+    <text x="308" y="308" fill="#2DD4BF" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="21" font-weight="700" letter-spacing="-0.5">0.4340</text>
+    <text x="308" y="326" fill="#64748B" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.9">THRESHOLD (d)</text>
+
+    <line x1="418" y1="292" x2="418" y2="328" stroke="#1E293B" stroke-width="1"/>
+
+    <!-- Col 4: Model size -->
+    <text x="432" y="308" fill="#F8FAFC" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="20" font-weight="700" letter-spacing="-0.5">8.34 MB</text>
+    <text x="432" y="326" fill="#64748B" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.9">ONNX · CPU</text>
+  </g>
+
+  <!-- ==================== 4. RIGHT COLUMN: CAMERA RE-ID PIPELINE ==================== -->
+  <g id="layer-diagram">
+
+    <!-- ---------- CAM 01 · ENROL (Stacked 1–5 view deck) ---------- -->
+    <g id="cam-01-enrol">
+      <!-- Layered back cards (conveys multi-view enrollment) -->
+      <rect x="600" y="68" width="136" height="184" rx="11" fill="#0B1320" stroke="#1E293B" stroke-width="1" opacity="0.55"/>
+      <rect x="592" y="76" width="136" height="184" rx="11" fill="#0C1626" stroke="#1E293B" stroke-width="1" opacity="0.78"/>
+
+      <!-- Main front viewfinder card -->
+      <rect x="582" y="86" width="138" height="186" rx="12" fill="url(#cam1-bg)" stroke="#1E293B" stroke-width="1"/>
+
+      <!-- Delicate corner brackets -->
+      <g fill="none" stroke="#14B8A6" stroke-width="1.6" stroke-opacity="0.75" stroke-linecap="round">
+        <path d="M582,102 L582,92 Q582,86 588,86 L598,86"/>
+        <path d="M704,86 L714,86 Q720,86 720,92 L720,102"/>
+        <path d="M582,256 L582,266 Q582,272 588,272 L598,272"/>
+        <path d="M704,272 L714,272 Q720,272 720,266 L720,256"/>
+      </g>
+
+      <!-- Header -->
+      <circle cx="596" cy="103" r="3" fill="#10B981"/>
+      <text x="604" y="107" fill="#94A3B8" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.6">CAM 01 · ENROL</text>
+
+      <!-- Detection bounding box inside frame -->
+      <rect x="615" y="122" width="72" height="122" rx="3" fill="#14B8A6" fill-opacity="0.06" stroke="#14B8A6" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="4 3"/>
+
+      <!-- Clean geometric Person Silhouette A (standing, upright) -->
+      <g fill="#5EEAD4" fill-opacity="0.88">
+        <circle cx="651" cy="142" r="10.5"/>
+        <path d="M635,163 C635,156.5 642,155 651,155 C660,155 667,156.5 667,163 L669.5,193 C669.8,196 667.5,198 664.8,198 L662.5,198 L661.5,175 L659.5,175 L661,234 C661,237.5 658.2,239 655.5,239 C652.8,239 651.5,237 651.5,234 L651,203 L650,234 C650,237 648.5,239 645.8,239 C643.2,239 640.8,237.5 640.8,234 L642.5,175 L640.5,175 L639.5,198 L637.2,198 C634.5,198 632.2,196 632.5,193 Z"/>
+      </g>
+
+      <!-- Tiny ID tag -->
+      <rect x="626" y="249" width="50" height="15" rx="4" fill="#0F2625" stroke="#14B8A6" stroke-opacity="0.45" stroke-width="0.8"/>
+      <text x="651" y="260" text-anchor="middle" fill="#5EEAD4" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="600">ID · A</text>
+
+      <!-- Caption under deck -->
+      <text x="651" y="294" text-anchor="middle" fill="#64748B" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" letter-spacing="0.4">1–5 views enrolled</text>
+    </g>
+
+    <!-- ---------- CENTER GATE: COSINE CHECK ---------- -->
+    <g id="cosine-gate">
+      <!-- Vertical threshold divider -->
+      <line x1="820" y1="74" x2="820" y2="276" stroke="url(#gate-line)" stroke-width="1.6" stroke-dasharray="5 5"/>
+
+      <!-- Glassmorphic header pill -->
+      <rect x="756" y="34" width="128" height="44" rx="10" fill="#0E1726" stroke="#334155" stroke-width="1"/>
+      <text x="820" y="51" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.8">COSINE CHECK</text>
+      <text x="820" y="69" text-anchor="middle" fill="#2DD4BF" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="13" font-weight="700">τ = 0.4340</text>
+
+      <!-- Scale track at bottom -->
+      <rect x="752" y="286" width="136" height="5" rx="2.5" fill="url(#scale-grad)"/>
+      <line x1="820" y1="280" x2="820" y2="297" stroke="#F8FAFC" stroke-width="2" stroke-linecap="round"/>
+      <text x="782" y="313" text-anchor="middle" fill="#5EEAD4" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="600">known</text>
+      <text x="858" y="313" text-anchor="middle" fill="#FDA4AF" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="600">new</text>
+      <text x="782" y="327" text-anchor="middle" fill="#64748B" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10">d ≤ τ</text>
+      <text x="858" y="327" text-anchor="middle" fill="#64748B" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10">d &gt; τ</text>
+    </g>
+
+    <!-- ---------- CONNECTION PATHS ---------- -->
+    <g id="connection-paths">
+      <!-- Matched smooth glowing teal arc: CAM 01 -> Gate -> CAM 02 -->
+      <path d="M720,148 C772,148 772,110 820,110 C868,110 868,110 912,110" fill="none" stroke="url(#accent-teal)" stroke-width="2.6" filter="url(#soft-glow)" stroke-linecap="round"/>
+      <circle cx="720" cy="148" r="4" fill="#14B8A6"/>
+      <circle cx="820" cy="110" r="6" fill="#0D1420" stroke="#2DD4BF" stroke-width="2"/>
+      <circle cx="820" cy="110" r="2.2" fill="#2DD4BF"/>
+      <circle cx="912" cy="110" r="4" fill="#38BDF8"/>
+
+      <!-- Rejected dashed coral path: stops cleanly at the threshold gate -->
+      <path d="M912,254 C870,254 858,236 820,236" fill="none" stroke="#FB7185" stroke-width="2" stroke-dasharray="5 5" stroke-opacity="0.85" stroke-linecap="round"/>
+      <circle cx="912" cy="254" r="3.5" fill="#FB7185" fill-opacity="0.9"/>
+      <!-- Clean X stop mark on threshold boundary -->
+      <circle cx="820" cy="236" r="8" fill="#1B131C" stroke="#FB7185" stroke-width="1.5"/>
+      <path d="M816.8,232.8 L823.2,239.2 M823.2,232.8 L816.8,239.2" stroke="#FDA4AF" stroke-width="1.7" stroke-linecap="round"/>
+    </g>
+
+    <!-- ---------- CAM 02 · QUERY (MATCH · KNOWN) ---------- -->
+    <g id="cam-02-query">
+      <rect x="912" y="46" width="244" height="128" rx="12" fill="url(#cam2-bg)" stroke="#1E293B" stroke-width="1"/>
+
+      <!-- Subtle cool-teal corner brackets -->
+      <g fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-opacity="0.72" stroke-linecap="round">
+        <path d="M912,62 L912,52 Q912,46 918,46 L928,46"/>
+        <path d="M1140,46 L1150,46 Q1156,46 1156,52 L1156,62"/>
+        <path d="M912,158 L912,168 Q912,174 918,174 L928,174"/>
+        <path d="M1140,174 L1150,174 Q1156,174 1156,168 L1156,158"/>
+      </g>
+
+      <!-- Header -->
+      <circle cx="927" cy="63" r="3" fill="#38BDF8"/>
+      <text x="936" y="67" fill="#94A3B8" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.6">CAM 02 · QUERY</text>
+
+      <!-- Slightly cooler view crop frame + walking/angled Silhouette A -->
+      <rect x="928" y="79" width="68" height="82" rx="4" fill="#38BDF8" fill-opacity="0.06" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="3 2.5"/>
+      <g fill="#7DD3FC" fill-opacity="0.9">
+        <circle cx="963" cy="95" r="8"/>
+        <path d="M950,111 C950,106 955,104.5 962,104.5 C969,104.5 973.5,106 974,111 L979,130 C979.4,132 977.8,133.6 975.8,133.5 L973.8,133.3 L970.5,119 L968.5,119 L974,152 C974.4,154.5 972.3,156 970,155.8 C967.8,155.6 966.5,154.2 965.8,152 L962,132 L956.5,152 C955.8,154.5 953.8,156 951.6,155.8 C949.5,155.5 948,153.8 948.6,151.5 L955,119 L953,119 L948.5,133 C947.8,134.8 945.5,134.8 945,132.8 Z"/>
+      </g>
+
+      <!-- Result badge & inequality -->
+      <rect x="1010" y="84" width="130" height="24" rx="12" fill="#0B2E2B" stroke="#14B8A6" stroke-width="1"/>
+      <circle cx="1024" cy="96" r="3" fill="#2DD4BF"/>
+      <text x="1034" y="100" fill="#5EEAD4" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="0.4">MATCH · KNOWN</text>
+
+      <text x="1012" y="125" fill="#CBD5E1" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="600">d ≤ 0.4340</text>
+
+      <!-- Subtle Top-5 rank tick strip -->
+      <g>
+        <rect x="1012" y="137" width="38" height="6" rx="3" fill="url(#accent-teal)"/>
+        <rect x="1054" y="137" width="18" height="6" rx="3" fill="#334155"/>
+        <rect x="1076" y="137" width="14" height="6" rx="3" fill="#1E293B"/>
+        <rect x="1094" y="137" width="11" height="6" rx="3" fill="#1E293B"/>
+        <rect x="1109" y="137" width="9" height="6" rx="3" fill="#1E293B"/>
+        <text x="1012" y="157" fill="#64748B" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10">Top-5 ranked</text>
+      </g>
+    </g>
+
+    <!-- ---------- CAM 03 · QUERY (NEW · REJECTED) ---------- -->
+    <g id="cam-03-query">
+      <rect x="912" y="190" width="244" height="128" rx="12" fill="url(#cam3-bg)" stroke="#1E293B" stroke-width="1"/>
+
+      <!-- Restrained coral corner brackets -->
+      <g fill="none" stroke="#FB7185" stroke-width="1.6" stroke-opacity="0.62" stroke-linecap="round">
+        <path d="M912,206 L912,196 Q912,190 918,190 L928,190"/>
+        <path d="M1140,190 L1150,190 Q1156,190 1156,196 L1156,206"/>
+        <path d="M912,302 L912,312 Q912,318 918,318 L928,318"/>
+        <path d="M1140,318 L1150,318 Q1156,318 1156,312 L1156,302"/>
+      </g>
+
+      <!-- Header -->
+      <circle cx="927" cy="207" r="3" fill="#FB7185" fill-opacity="0.9"/>
+      <text x="936" y="211" fill="#94A3B8" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.6">CAM 03 · QUERY</text>
+
+      <!-- Detection frame + distinct Silhouette B (wider coat + backpack, different build) -->
+      <rect x="928" y="223" width="68" height="82" rx="4" fill="#FB7185" fill-opacity="0.05" stroke="#FB7185" stroke-opacity="0.34" stroke-width="1" stroke-dasharray="4 3"/>
+      <g fill="#FDA4AF" fill-opacity="0.72">
+        <circle cx="961" cy="240" r="7.5"/>
+        <!-- Distinct backpack silhouette -->
+        <rect x="971" y="250" width="9" height="20" rx="3.5" fill="#FB7185" fill-opacity="0.5"/>
+        <!-- Wider A-line coat / shorter stance -->
+        <path d="M947,255 C947,249.5 953,248.5 961,248.5 C969,248.5 973,250 973.5,255 L976.5,281 C976.8,283.5 974.5,285 972,285 L970,285 L969,297.5 C969,299.5 967,301 965,301 C963,301 961.5,299.5 961.5,297.5 L961,285 L960,297.5 C960,299.5 958.5,301 956.5,301 C954.5,301 952.5,299.5 952.5,297.5 L951.5,285 L948.5,285 C946,285 944,283.5 944.5,281 Z"/>
+      </g>
+
+      <!-- Result badge & inequality -->
+      <rect x="1010" y="228" width="130" height="24" rx="12" fill="#2A1219" stroke="#F43F5E" stroke-opacity="0.75" stroke-width="1"/>
+      <path d="M1021,237 L1027,243 M1027,237 L1021,243" stroke="#FB7185" stroke-width="1.6" stroke-linecap="round"/>
+      <text x="1034" y="244" fill="#FDA4AF" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="0.4">NEW · REJECTED</text>
+
+      <text x="1012" y="269" fill="#CBD5E1" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="600">d &gt; 0.4340</text>
+      <text x="1012" y="289" fill="#64748B" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10">Unseen identity</text>
+      <text x="1012" y="303" fill="#64748B" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10">Not in gallery</text>
+    </g>
+
+  </g>
+</svg>
