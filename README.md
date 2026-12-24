@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/diagrams/logo.png" alt="CrossCam Re-ID logo — two overlapping cameras matching a target inside an open-set threshold ring that rejects an outer unknown node" width="128"/>
+
 # CrossCam Re-ID — Seen Before?
 
 **Open-set person re-identification that recognises returning targets across cameras — and knows when to say `"new"`.**
