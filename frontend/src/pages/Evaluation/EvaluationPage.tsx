@@ -41,7 +41,7 @@ export function EvaluationPage() {
           <button
             onClick={() => setSplitTab("validation")}
             className={`rounded-md px-3 py-1.5 font-medium transition ${
-              splitTab === "validation" ? "bg-sky-500 text-zinc-950" : "text-zinc-400 hover:text-zinc-100"
+              splitTab === "validation" ? "bg-amber-500 text-zinc-950" : "text-zinc-400 hover:text-zinc-100"
             }`}
           >
             Validation (150 IDs)

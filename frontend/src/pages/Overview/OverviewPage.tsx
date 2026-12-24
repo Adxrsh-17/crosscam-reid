@@ -1,3 +1,4 @@
+import { Camera } from "lucide-react";
 import {
   Bar,
   BarChart,
@@ -32,17 +33,69 @@ export function OverviewPage({ health }: { health: HealthResponse | null }) {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-bold tracking-tight text-zinc-50">System Overview</h1>
-          <p className="mt-0.5 text-xs text-zinc-400">
-            Real evaluation artifacts from frozen OSNet x1.0 (`{MODEL_CONFIG.model_version}`). Zero fabricated numbers.
-          </p>
+      {/* Optical-Viewfinder Hero Banner */}
+      <div className="relative overflow-hidden rounded-2xl border border-zinc-800 bg-gradient-to-br from-[#121215] via-[#17171b] to-[#212024] p-5 sm:p-6">
+        {/* Subtle viewfinder corner brackets */}
+        <span className="pointer-events-none absolute left-3 top-3 h-4 w-4 border-l border-t border-amber-500/45" />
+        <span className="pointer-events-none absolute right-3 top-3 h-4 w-4 border-r border-t border-amber-500/45" />
+        <span className="pointer-events-none absolute bottom-3 left-3 h-4 w-4 border-b border-l border-amber-500/45" />
+        <span className="pointer-events-none absolute bottom-3 right-3 h-4 w-4 border-b border-r border-amber-500/45" />
+        {/* Subtle amber hairline */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-500/50 to-transparent" />
+
+        <div className="relative flex flex-col justify-between gap-4 md:flex-row md:items-center">
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono uppercase tracking-[0.16em] text-zinc-400">
+              <Camera className="h-3.5 w-3.5 text-amber-400" />
+              <span>Open-Set · Cross-Camera Re-ID</span>
+              <span className="text-zinc-600">|</span>
+              <span className="text-amber-400/90">Task CV-3</span>
+            </div>
+            <h1 className="font-mono text-2xl font-bold tracking-tight text-zinc-50 sm:text-3xl">
+              crosscam-reid
+            </h1>
+            <p className="max-w-xl text-sm text-zinc-300">
+              Seen before? Re-identification that knows when to say{" "}
+              <span className="rounded border border-rose-500/40 bg-rose-950/50 px-1.5 py-0.5 font-mono text-xs text-rose-300">
+                &quot;new&quot;
+              </span>
+              .
+            </p>
+            <p className="text-xs text-zinc-500">
+              Enrol 1–5 views · Query across cameras · Match top-5 or reject unseen identities
+            </p>
+          </div>
+
+          <div className="flex flex-col items-start gap-2.5 md:items-end">
+            <div className="flex flex-wrap gap-2">
+              <Badge variant="info">Validation: 150 IDs</Badge>
+              <Badge variant="neutral">Official Test: 750 IDs (frozen)</Badge>
+            </div>
+            <div className="grid grid-cols-2 gap-2 text-left font-mono text-[11px] sm:flex sm:gap-3">
+              <div className="rounded-lg border border-zinc-800/90 bg-zinc-950/70 px-3 py-1.5">
+                <span className="block text-[9px] uppercase tracking-wider text-zinc-500">Model</span>
+                <span className="text-zinc-200">{MODEL_CONFIG.model_version}</span>
+              </div>
+              <div className="rounded-lg border border-zinc-800/90 bg-zinc-950/70 px-3 py-1.5">
+                <span className="block text-[9px] uppercase tracking-wider text-zinc-500">Threshold</span>
+                <span className="text-amber-300">τ = {MODEL_CONFIG.distance_limit.toFixed(4)}</span>
+              </div>
+              <div className="col-span-2 rounded-lg border border-zinc-800/90 bg-zinc-950/70 px-3 py-1.5 sm:col-span-1">
+                <span className="block text-[9px] uppercase tracking-wider text-zinc-500">Runtime</span>
+                <span className="text-emerald-300">
+                  {SYSTEM_BENCHMARKS.onnxSizeMB} MB · CPU ONNX
+                </span>
+              </div>
+            </div>
+          </div>
         </div>
-        <div className="flex gap-2">
-          <Badge variant="info">Validation: 150 IDs</Badge>
-          <Badge variant="warning">Official Test: 750 IDs (frozen)</Badge>
-        </div>
+      </div>
+
+      <div className="flex flex-wrap items-end justify-between gap-2">
+        <h2 className="text-sm font-semibold uppercase tracking-wider text-zinc-400">System Overview</h2>
+        <span className="text-[11px] text-zinc-500">
+          Verified artifacts only · Zero fabricated metrics
+        </span>
       </div>
 
       {/* KPI Strip */}
@@ -137,8 +190,8 @@ export function OverviewPage({ health }: { health: HealthResponse | null }) {
                 <YAxis domain={[0, 100]} tick={{ fill: "#a1a1aa", fontSize: 11 }} unit="%" />
                 <Tooltip contentStyle={{ background: "#09090b", border: "1px solid #27272a", fontSize: 12 }} />
                 <Legend wrapperStyle={{ fontSize: 11 }} />
-                <Bar dataKey="rank1" name="Rank-1 (%)" fill="#38bdf8" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="mAP" name="mAP (%)" fill="#22c55e" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="rank1" name="Rank-1 (%)" fill="#f59e0b" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="mAP" name="mAP (%)" fill="#10b981" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -157,8 +210,8 @@ export function OverviewPage({ health }: { health: HealthResponse | null }) {
                 <YAxis domain={[0, 100]} tick={{ fill: "#a1a1aa", fontSize: 11 }} unit="%" />
                 <Tooltip contentStyle={{ background: "#09090b", border: "1px solid #27272a", fontSize: 12 }} />
                 <Legend wrapperStyle={{ fontSize: 11 }} />
-                <Line type="monotone" dataKey="setTpirTrained" name="Set TPIR Trained (%)" stroke="#38bdf8" strokeWidth={2.5} dot={{ r: 4 }} />
-                <Line type="monotone" dataKey="indTpirTrained" name="Individual TPIR (%)" stroke="#22c55e" strokeWidth={2} strokeDasharray="4 4" dot={{ r: 4 }} />
+                <Line type="monotone" dataKey="setTpirTrained" name="Set TPIR Trained (%)" stroke="#f59e0b" strokeWidth={2.5} dot={{ r: 4 }} />
+                <Line type="monotone" dataKey="indTpirTrained" name="Individual TPIR (%)" stroke="#10b981" strokeWidth={2} strokeDasharray="4 4" dot={{ r: 4 }} />
                 <Line type="monotone" dataKey="setTpirBase" name="Set TPIR Baseline (%)" stroke="#71717a" strokeWidth={2} dot={{ r: 3 }} />
               </LineChart>
             </ResponsiveContainer>
