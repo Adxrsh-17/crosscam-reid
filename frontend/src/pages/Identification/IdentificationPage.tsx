@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AlertCircle, CheckCircle2, HelpCircle, Loader2, ScanSearch } from "lucide-react";
 import { Badge, Button, Card } from "../../components/common/ui";
 import { ImageDropzone } from "../../components/image-upload/ImageDropzone";
 import { ApiError, identifyImage, type IdentifyResponse } from "../../services/api/client";
 
-export function IdentificationPage() {
+export function IdentificationPage({ resetKey = 0 }: { resetKey?: number }) {
   const [files, setFiles] = useState<File[]>([]);
   const [cameraCtx, setCameraCtx] = useState("unspecified");
   const [loading, setLoading] = useState(false);
@@ -12,6 +12,19 @@ export function IdentificationPage() {
   const [result, setResult] = useState<IdentifyResponse | null>(null);
   const [latencyMs, setLatencyMs] = useState<number | null>(null);
   const [queryPreview, setQueryPreview] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (resetKey === 0) return;
+    setFiles([]);
+    setCameraCtx("unspecified");
+    setError(null);
+    setResult(null);
+    setLatencyMs(null);
+    setQueryPreview((prev) => {
+      if (prev) URL.revokeObjectURL(prev);
+      return null;
+    });
+  }, [resetKey]);
 
   async function runIdentify() {
     setError(null);
@@ -25,7 +38,10 @@ export function IdentificationPage() {
       const { data, latencyMs: ms } = await identifyImage(files[0]);
       setResult(data);
       setLatencyMs(ms);
-      setQueryPreview(previewUrl);
+      setQueryPreview((prev) => {
+        if (prev) URL.revokeObjectURL(prev);
+        return previewUrl;
+      });
     } catch (err) {
       setResult(null);
       setLatencyMs(null);
@@ -110,7 +126,7 @@ export function IdentificationPage() {
                   <CheckCircle2 className="h-3.5 w-3.5" /> KNOWN
                 </Badge>
               ) : (
-                <Badge variant="warning" className="px-3 py-1 text-xs font-bold uppercase">
+                <Badge variant="danger" className="px-3 py-1 text-xs font-bold uppercase">
                   <HelpCircle className="h-3.5 w-3.5" /> NEW
                 </Badge>
               )}
@@ -143,13 +159,13 @@ export function IdentificationPage() {
           </p>
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-[190px_1fr]">
-            <div className="rounded-xl border border-sky-600/60 bg-zinc-950 p-2.5 text-center">
+            <div className="rounded-xl border border-amber-500/50 bg-zinc-950 p-2.5 text-center">
               {queryPreview ? (
                 <img src={queryPreview} alt="Query" className="h-44 w-full rounded object-contain" />
               ) : (
                 <div className="flex h-44 items-center justify-center text-xs text-zinc-500">Query</div>
               )}
-              <p className="mt-2 text-xs font-semibold text-sky-300">Query Image</p>
+              <p className="mt-2 text-xs font-semibold text-amber-300">Query Image</p>
               <p className="font-mono text-[10px] text-zinc-500">{cameraCtx}</p>
             </div>
 
@@ -184,7 +200,7 @@ export function IdentificationPage() {
                           className={`h-full rounded-full ${m.distance <= result.threshold ? "bg-emerald-400" : "bg-amber-400"}`}
                           style={{ width: `${ratio}%` }}
                         />
-                        <div className="absolute left-1/2 top-0 h-full w-0.5 bg-sky-300" />
+                        <div className="absolute left-1/2 top-0 h-full w-0.5 bg-amber-300" />
                       </div>
                     </div>
                   );

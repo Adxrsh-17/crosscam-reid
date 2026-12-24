@@ -73,12 +73,12 @@ export function ScenarioTestingPage() {
                 }}
                 className={`flex w-full items-center justify-between rounded-xl border px-3 py-2.5 text-left text-xs transition ${
                   active
-                    ? "border-sky-500/60 bg-sky-950/30 text-zinc-50"
+                    ? "border-amber-500/50 bg-amber-950/25 text-zinc-50"
                     : "border-zinc-800 bg-zinc-900/60 text-zinc-300 hover:border-zinc-700"
                 }`}
               >
                 <span className="truncate">
-                  <strong className="mr-1.5 font-mono text-sky-400">{s.code}.</strong>
+                  <strong className="mr-1.5 font-mono text-amber-400">{s.code}.</strong>
                   {s.title}
                 </span>
                 {r && (

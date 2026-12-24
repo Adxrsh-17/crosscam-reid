@@ -1,9 +1,10 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { NavLink } from "react-router-dom";
 import {
-  Activity,
   AlertTriangle,
   BarChart3,
+  Camera,
+  Check,
   Cpu,
   FlaskConical,
   Images,
@@ -11,6 +12,7 @@ import {
   Menu,
   RefreshCw,
   ScanSearch,
+  Trash2,
   X,
 } from "lucide-react";
 import type { HealthResponse } from "../../services/api/client";
@@ -30,29 +32,57 @@ const NAV_ITEMS = [
 export function Shell({
   health,
   healthError,
+  sessionCount = 0,
   onRefreshHealth,
   onResetSession,
   children,
 }: {
   health: HealthResponse | null;
   healthError: string | null;
+  sessionCount?: number;
   onRefreshHealth: () => void;
   onResetSession: () => void;
   children: ReactNode;
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [sessionCleared, setSessionCleared] = useState(false);
+  const timerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
+      }
+    };
+  }, []);
+
+  function handleClearClick() {
+    onResetSession();
+    setSessionCleared(true);
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+    }
+    timerRef.current = window.setTimeout(() => {
+      setSessionCleared(false);
+      timerRef.current = null;
+    }, 2500);
+  }
 
   return (
-    <div className="flex min-h-screen bg-zinc-950 text-zinc-100">
+    <div className="flex min-h-screen bg-[#0c0c0e] text-zinc-100">
       {/* Persistent Sidebar (desktop) */}
-      <aside className="hidden w-60 shrink-0 flex-col border-r border-zinc-800/90 bg-zinc-950 lg:flex">
-        <div className="flex h-14 items-center gap-2.5 border-b border-zinc-800/90 px-4">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-500/15 text-sky-400">
-            <Activity className="h-4 w-4" />
+      <aside className="hidden w-64 shrink-0 flex-col border-r border-zinc-800/80 bg-[#101013] lg:flex">
+        <div className="flex h-16 items-center gap-3 border-b border-zinc-800/80 px-4">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-amber-500/35 bg-amber-500/10 text-amber-400">
+            <Camera className="h-4.5 w-4.5" />
           </div>
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold text-zinc-50">CrossCam Re-ID</p>
-            <p className="truncate text-[10px] text-zinc-500">Evaluation Platform</p>
+            <p className="truncate font-mono text-sm font-bold tracking-tight text-zinc-50">
+              crosscam-reid
+            </p>
+            <p className="truncate text-[10px] uppercase tracking-wider text-zinc-500">
+              Open-Set Re-ID Console
+            </p>
           </div>
         </div>
         <nav className="flex-1 space-y-1 p-3">
@@ -63,10 +93,10 @@ export function Shell({
               end={to === "/"}
               className={({ isActive }) =>
                 cn(
-                  "flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium transition",
+                  "flex items-center gap-2.5 rounded-lg border px-3 py-2 text-xs font-medium transition",
                   isActive
-                    ? "bg-sky-500/15 text-sky-300 border border-sky-500/30"
-                    : "text-zinc-400 hover:bg-zinc-900 hover:text-zinc-100 border border-transparent",
+                    ? "border-amber-500/35 bg-amber-500/12 text-amber-300"
+                    : "border-transparent text-zinc-400 hover:bg-zinc-900/90 hover:text-zinc-100",
                 )
               }
             >
@@ -75,19 +105,29 @@ export function Shell({
             </NavLink>
           ))}
         </nav>
-        <div className="border-t border-zinc-800/90 p-3 text-[11px] text-zinc-500">
-          <p>RSKD Labs · Task CV-3</p>
-          <p className="mt-0.5 font-mono text-[10px] text-zinc-600">frozen-model + exp study</p>
+        <div className="border-t border-zinc-800/80 p-3.5 text-[11px] text-zinc-500">
+          <div className="flex items-center justify-between">
+            <span className="font-medium text-zinc-400">RSKD Labs</span>
+            <span className="rounded border border-zinc-800 bg-zinc-900 px-1.5 py-0.5 font-mono text-[10px] text-amber-400/90">
+              CV-3
+            </span>
+          </div>
+          <p className="mt-1 font-mono text-[10px] text-zinc-600">frozen-model · CPU ONNX</p>
         </div>
       </aside>
 
       {/* Mobile Drawer */}
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
-          <div className="fixed inset-0 bg-black/70" onClick={() => setMobileOpen(false)} />
-          <aside className="relative z-10 flex w-64 flex-col border-r border-zinc-800 bg-zinc-950 p-3">
-            <div className="mb-3 flex items-center justify-between px-1">
-              <span className="text-sm font-semibold text-zinc-50">CrossCam Re-ID</span>
+          <div className="fixed inset-0 bg-black/75" onClick={() => setMobileOpen(false)} />
+          <aside className="relative z-10 flex w-64 flex-col border-r border-zinc-800 bg-[#101013] p-3">
+            <div className="mb-3 flex items-center justify-between border-b border-zinc-800/80 px-1 pb-3">
+              <div className="flex items-center gap-2">
+                <div className="flex h-7 w-7 items-center justify-center rounded-lg border border-amber-500/35 bg-amber-500/10 text-amber-400">
+                  <Camera className="h-4 w-4" />
+                </div>
+                <span className="font-mono text-sm font-bold text-zinc-50">crosscam-reid</span>
+              </div>
               <button onClick={() => setMobileOpen(false)} className="rounded p-1 text-zinc-400 hover:text-zinc-100">
                 <X className="h-4 w-4" />
               </button>
@@ -101,8 +141,10 @@ export function Shell({
                   onClick={() => setMobileOpen(false)}
                   className={({ isActive }) =>
                     cn(
-                      "flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium",
-                      isActive ? "bg-sky-500/15 text-sky-300" : "text-zinc-400 hover:bg-zinc-900 hover:text-zinc-100",
+                      "flex items-center gap-2.5 rounded-lg border px-3 py-2 text-xs font-medium",
+                      isActive
+                        ? "border-amber-500/35 bg-amber-500/12 text-amber-300"
+                        : "border-transparent text-zinc-400 hover:bg-zinc-900 hover:text-zinc-100",
                     )
                   }
                 >
@@ -117,8 +159,8 @@ export function Shell({
 
       {/* Main Column */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-zinc-800/90 bg-zinc-950/90 px-4 backdrop-blur-md">
-          <div className="flex items-center gap-2.5">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-zinc-800/80 bg-[#0c0c0e]/90 px-4 backdrop-blur-md">
+          <div className="flex min-w-0 items-center gap-2.5">
             <button
               onClick={() => setMobileOpen(true)}
               className="rounded-lg border border-zinc-800 p-1.5 text-zinc-400 lg:hidden"
@@ -126,36 +168,61 @@ export function Shell({
             >
               <Menu className="h-4 w-4" />
             </button>
-            <span className="hidden text-xs font-medium text-zinc-400 sm:inline">
-              Open-Set Person Re-Identification Evaluator
+            <span className="truncate font-mono text-xs font-semibold text-zinc-100 lg:hidden">
+              crosscam-reid
+            </span>
+            <span className="hidden truncate text-xs font-medium text-zinc-400 lg:inline">
+              Open-Set Cross-Camera Re-Identification
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             {health ? (
               <>
                 <Badge variant="success">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                  Backend Online
+                  Online
                 </Badge>
                 <Badge variant="neutral" className="hidden font-mono sm:inline-flex">
                   {health.model_version}
                 </Badge>
                 <Badge variant="info" className="hidden font-mono md:inline-flex">
-                  limit {health.distance_limit.toFixed(4)}
+                  τ {health.distance_limit.toFixed(4)}
                 </Badge>
-                <Badge variant="neutral" className="font-mono">
+                <Badge variant="neutral" className="hidden font-mono sm:inline-flex">
                   {health.number_of_targets} targets
                 </Badge>
               </>
             ) : (
               <Badge variant="danger">{healthError ?? "Offline"}</Badge>
             )}
-            <Button variant="ghost" onClick={onRefreshHealth} className="px-2 py-1.5" title="Refresh status">
+            <Button variant="ghost" onClick={onRefreshHealth} className="px-2 py-1.5" title="Refresh backend status">
               <RefreshCw className="h-3.5 w-3.5" />
             </Button>
-            <Button variant="secondary" onClick={onResetSession} className="hidden px-2.5 py-1.5 text-[11px] sm:inline-flex">
-              Clear Session Log
+            <Button
+              variant="secondary"
+              onClick={handleClearClick}
+              className={cn(
+                "px-2.5 py-1.5 text-[11px]",
+                sessionCleared && "border-emerald-600/70 bg-emerald-950/60 text-emerald-300",
+              )}
+              title="Clears the local session log and active identification preview (does not delete database targets)."
+            >
+              {sessionCleared ? (
+                <>
+                  <Check className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Session cleared</span>
+                  <span className="sm:hidden">Cleared</span>
+                </>
+              ) : (
+                <>
+                  <Trash2 className="h-3 w-3" />
+                  <span className="hidden sm:inline">
+                    Clear Session Log{sessionCount > 0 ? ` (${sessionCount})` : ""}
+                  </span>
+                  <span className="sm:hidden">Clear</span>
+                </>
+              )}
             </Button>
           </div>
         </header>

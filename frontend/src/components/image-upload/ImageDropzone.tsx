@@ -48,12 +48,12 @@ export function ImageDropzone({
         className={cn(
           "flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed px-4 py-6 text-center transition",
           isDragActive
-            ? "border-sky-400 bg-sky-950/30"
+            ? "border-amber-400 bg-amber-950/25"
             : "border-zinc-700 bg-zinc-950/60 hover:border-zinc-500 hover:bg-zinc-900/60",
         )}
       >
         <input {...getInputProps()} />
-        <UploadCloud className={cn("h-7 w-7", isDragActive ? "text-sky-400" : "text-zinc-500")} />
+        <UploadCloud className={cn("h-7 w-7", isDragActive ? "text-amber-400" : "text-zinc-500")} />
         <p className="mt-2 text-xs font-medium text-zinc-200">{label}</p>
         <p className="mt-0.5 text-[11px] text-zinc-500">
           {multiple ? `Up to ${maxFiles} images` : "1 image"} · Max 8 MB each · Tight full-body crop recommended

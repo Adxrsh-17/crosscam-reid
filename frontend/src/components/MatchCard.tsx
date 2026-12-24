@@ -59,7 +59,7 @@ export function MatchCard({
           style={{ width: `${clampedRatio}%` }}
         />
         <div
-          className="absolute top-0 h-full w-0.5 bg-sky-300"
+          className="absolute top-0 h-full w-0.5 bg-amber-300"
           style={{ left: `${thresholdMarker}%` }}
           title={`Threshold: ${threshold.toFixed(4)}`}
         />

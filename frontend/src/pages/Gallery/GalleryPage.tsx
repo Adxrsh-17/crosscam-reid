@@ -204,7 +204,7 @@ export function GalleryPage({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Person A"
-              className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-xs text-zinc-100 placeholder-zinc-500 focus:border-sky-400 focus:outline-none"
+              className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-xs text-zinc-100 placeholder-zinc-500 focus:border-amber-400 focus:outline-none"
             />
           </div>
           <ImageDropzone
@@ -266,7 +266,7 @@ export function GalleryPage({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by name or ID..."
-              className="w-full rounded-lg border border-zinc-800 bg-zinc-950 py-1.5 pl-8 pr-3 text-xs text-zinc-200 placeholder-zinc-500 focus:border-sky-500 focus:outline-none"
+              className="w-full rounded-lg border border-zinc-800 bg-zinc-950 py-1.5 pl-8 pr-3 text-xs text-zinc-200 placeholder-zinc-500 focus:border-amber-500 focus:outline-none"
             />
           </div>
           {loadingList ? (
@@ -286,7 +286,7 @@ export function GalleryPage({
                   }}
                   className={`flex w-full items-center justify-between rounded-lg border px-3 py-2 text-left text-xs transition ${
                     selectedId === t.id
-                      ? "border-sky-500/60 bg-sky-950/25 text-zinc-50"
+                      ? "border-amber-500/50 bg-amber-950/25 text-zinc-50"
                       : "border-zinc-800 bg-zinc-950/60 text-zinc-300 hover:border-zinc-700"
                   }`}
                 >
@@ -353,7 +353,7 @@ export function GalleryPage({
               <div className="space-y-1 text-zinc-400">
                 {selected.history.slice(0, 5).map((h, i) => (
                   <p key={i}>
-                    <span className="font-mono text-sky-400">{h.action}</span> · {h.detail}{" "}
+                    <span className="font-mono text-amber-400">{h.action}</span> · {h.detail}{" "}
                     <span className="text-zinc-600">({new Date(h.created_at).toLocaleTimeString()})</span>
                   </p>
                 ))}
@@ -390,7 +390,7 @@ export function GalleryPage({
                 </div>
               </div>
               <div className="rounded-lg border border-zinc-800 bg-zinc-950 p-3">
-                <p className="mb-2 text-xs font-semibold text-sky-300">New Uploads ({files.length})</p>
+                <p className="mb-2 text-xs font-semibold text-amber-300">New Uploads ({files.length})</p>
                 <div className="flex flex-wrap gap-1.5">
                   {conflictPreviews.map((url, idx) => (
                     <img key={url} src={url} alt={`new-${idx}`} className="h-16 w-12 rounded object-cover" />

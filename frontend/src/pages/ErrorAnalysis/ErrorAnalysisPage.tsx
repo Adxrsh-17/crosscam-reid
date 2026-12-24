@@ -90,7 +90,7 @@ export function ErrorAnalysisPage() {
                   {item.trueFile ?? "None (stranger identity)"}
                 </p>
                 {item.trueDist !== null && (
-                  <p className="mt-0.5 font-mono text-[11px] text-sky-300">
+                  <p className="mt-0.5 font-mono text-[11px] text-amber-300">
                     d = {item.trueDist.toFixed(4)} ({item.trueCam})
                   </p>
                 )}

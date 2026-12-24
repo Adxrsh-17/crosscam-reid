@@ -35,7 +35,7 @@ export function Badge({
     success: "border-emerald-700/70 bg-emerald-950/70 text-emerald-300",
     warning: "border-amber-700/70 bg-amber-950/70 text-amber-300",
     danger: "border-rose-700/70 bg-rose-950/70 text-rose-300",
-    info: "border-sky-700/70 bg-sky-950/70 text-sky-300",
+    info: "border-amber-500/40 bg-amber-950/50 text-amber-300",
   };
   return (
     <span
@@ -58,7 +58,7 @@ export function Button({
   variant?: "primary" | "secondary" | "ghost";
 }) {
   const styles = {
-    primary: "bg-sky-500 text-zinc-950 hover:bg-sky-400 font-semibold",
+    primary: "bg-amber-500 text-zinc-950 hover:bg-amber-400 font-semibold",
     secondary: "border border-zinc-700 bg-zinc-800 text-zinc-100 hover:bg-zinc-700",
     ghost: "text-zinc-300 hover:bg-zinc-800/80 hover:text-zinc-50",
   };
