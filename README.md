@@ -185,7 +185,7 @@ Written captions: [training/logs/five_wrong_matches_captions.md](training/logs/f
 ### Licences & Data
 - **OSNet architecture:** Unmodified from [torchreid](https://github.com/KaiyangZhou/deep-person-reid/blob/master/torchreid/models/osnet.py) (MIT, `training/OSNET_LICENSE.txt`, © 2018 Kaiyang Zhou).
 - **Pretrained weights:** ImageNet `osnet_x1_0_imagenet.pth` from [huggingface.co/kaiyangzhou/osnet](https://huggingface.co/kaiyangzhou/osnet) (no Market-1501 pretrained weights).
-- **Dataset & samples:** Market-1501 (not included in repo); self-taken laptop and speaker demo photos documented in [samples/SOURCES.md](samples/SOURCES.md).
+- **Dataset & samples:** Market-1501 (not included in repo); 6 Apache-2.0 cross-camera CCTV demo crops from `Voxel51/reid-people-tracking` documented in [samples/SOURCES.md](samples/SOURCES.md).
 
 ### AI Use
 - **What AI drafted:** Boilerplate scripts, FastAPI/SQLite endpoints, Docker/nginx configs, the React UI, test suites, and README/diagram drafts.
