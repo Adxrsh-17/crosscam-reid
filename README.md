@@ -120,7 +120,7 @@ All checkpoints, hyperparameters, and thresholds were chosen inside `bounding_bo
 Use `curl.exe` on Windows PowerShell 5.1:
 
 ```bash
-curl -X POST http://127.0.0.1:8080/identify -F "image=@samples/laptop_query_rear.jpg"
+curl -X POST http://127.0.0.1:8080/identify -F "image=@samples/person_a_cam13_query.jpg"
 ```
 
 | Endpoint | Purpose |
