@@ -1,12 +1,22 @@
 <div align="center">
 
-<img src="docs/diagrams/logo.png" alt="CrossCam Re-ID logo — two overlapping cameras matching a target inside an open-set threshold ring that rejects an outer unknown node" width="128"/>
+<img src="docs/diagrams/banner.png" alt="crosscam-reid — Open-set re-identification that can say new" width="100%"/>
 
-# CrossCam Re-ID — Seen Before?
+<br/>
 
-**Open-set person re-identification that recognises returning targets across cameras — and knows when to say `"new"`.**
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-OSNet_x1.0-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
+![ONNX Runtime](https://img.shields.io/badge/ONNX_Runtime-CPU-005CED?style=for-the-badge&logo=onnx&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![React](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![nginx](https://img.shields.io/badge/nginx-009639?style=for-the-badge&logo=nginx&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker_Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge)
 
-Built with **OSNet x1.0** · **ONNX Runtime (CPU)** · **FastAPI** · **SQLite** · **React + Vite** · **nginx** · **Docker Compose**
+<br/>
 
 [Quick Start](#quick-start) · [Architecture](#how-it-works) · [Workflow](#ml-workflow--leakage-control) · [Results](#results) · [API](#api) · [Troubleshooting](#troubleshooting)
 
