@@ -48,7 +48,7 @@
       <stop offset="100%" stop-color="#F43F5E" stop-opacity="0.45"/>
     </linearGradient>
 
-    <!-- Subtle view tint gradients for cross-camera mood -->
+    <!-- Subtle view tint gradients for cross camera mood -->
     <linearGradient id="cam1-bg" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#111C2C"/>
       <stop offset="100%" stop-color="#0B121D"/>
@@ -115,7 +115,7 @@
     <text x="56" y="166" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="19.5" font-weight="400" letter-spacing="-0.2">Seen before? Re-identification that</text>
     <text x="56" y="192" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="19.5" font-weight="400" letter-spacing="-0.2">knows when to say <tspan fill="#2DD4BF" font-weight="600">“new.”</tspan></text>
 
-    <!-- One-line workflow micro-copy -->
+    <!-- One line workflow micro copy -->
     <text x="56" y="226" fill="#64748B" font-family="system-ui, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif" font-size="12.5" font-weight="450">Enrol 1–5 views  ·  Query another camera  ·  Match top-5 or reject unseen</text>
 
     <!-- Subtle verified latency/benchmark pill -->
@@ -127,7 +127,7 @@
   <g id="layer-kpis">
     <line x1="56" y1="280" x2="514" y2="280" stroke="#1E293B" stroke-width="1"/>
 
-    <!-- Col 1: Rank-1 -->
+    <!-- Col 1: Rank 1 -->
     <text x="56" y="308" fill="#F8FAFC" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="21" font-weight="700" letter-spacing="-0.5">89.43%</text>
     <text x="56" y="326" fill="#64748B" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="1.0">RANK-1</text>
 
@@ -150,12 +150,12 @@
     <text x="432" y="326" fill="#64748B" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.9">ONNX · CPU</text>
   </g>
 
-  <!-- ==================== 4. RIGHT COLUMN: CAMERA RE-ID PIPELINE ==================== -->
+  <!-- ==================== 4. RIGHT COLUMN: CAMERA RE ID PIPELINE ==================== -->
   <g id="layer-diagram">
 
-    <!-- ---------- CAM 01 · ENROL (Stacked 1–5 view deck) ---------- -->
+    <!-- CAM 01 · ENROL (Stacked 1–5 view deck) -->
     <g id="cam-01-enrol">
-      <!-- Layered back cards (conveys multi-view enrollment) -->
+      <!-- Layered back cards (conveys multi view enrollment) -->
       <rect x="600" y="68" width="136" height="184" rx="11" fill="#0B1320" stroke="#1E293B" stroke-width="1" opacity="0.55"/>
       <rect x="592" y="76" width="136" height="184" rx="11" fill="#0C1626" stroke="#1E293B" stroke-width="1" opacity="0.78"/>
 
@@ -191,7 +191,7 @@
       <text x="651" y="294" text-anchor="middle" fill="#64748B" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" letter-spacing="0.4">1–5 views enrolled</text>
     </g>
 
-    <!-- ---------- CENTER GATE: COSINE CHECK ---------- -->
+    <!-- CENTER GATE: COSINE CHECK -->
     <g id="cosine-gate">
       <!-- Vertical threshold divider -->
       <line x1="820" y1="74" x2="820" y2="276" stroke="url(#gate-line)" stroke-width="1.6" stroke-dasharray="5 5"/>
@@ -210,9 +210,9 @@
       <text x="858" y="327" text-anchor="middle" fill="#64748B" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10">d &gt; τ</text>
     </g>
 
-    <!-- ---------- CONNECTION PATHS ---------- -->
+    <!-- CONNECTION PATHS -->
     <g id="connection-paths">
-      <!-- Matched smooth glowing teal arc: CAM 01 -> Gate -> CAM 02 -->
+      <!-- Matched smooth glowing teal arc: CAM 01 > Gate > CAM 02 -->
       <path d="M720,148 C772,148 772,110 820,110 C868,110 868,110 912,110" fill="none" stroke="url(#accent-teal)" stroke-width="2.6" filter="url(#soft-glow)" stroke-linecap="round"/>
       <circle cx="720" cy="148" r="4" fill="#14B8A6"/>
       <circle cx="820" cy="110" r="6" fill="#0D1420" stroke="#2DD4BF" stroke-width="2"/>
@@ -227,11 +227,11 @@
       <path d="M816.8,232.8 L823.2,239.2 M823.2,232.8 L816.8,239.2" stroke="#FDA4AF" stroke-width="1.7" stroke-linecap="round"/>
     </g>
 
-    <!-- ---------- CAM 02 · QUERY (MATCH · KNOWN) ---------- -->
+    <!-- CAM 02 · QUERY (MATCH · KNOWN) -->
     <g id="cam-02-query">
       <rect x="912" y="46" width="244" height="128" rx="12" fill="url(#cam2-bg)" stroke="#1E293B" stroke-width="1"/>
 
-      <!-- Subtle cool-teal corner brackets -->
+      <!-- Subtle cool teal corner brackets -->
       <g fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-opacity="0.72" stroke-linecap="round">
         <path d="M912,62 L912,52 Q912,46 918,46 L928,46"/>
         <path d="M1140,46 L1150,46 Q1156,46 1156,52 L1156,62"/>
@@ -257,7 +257,7 @@
 
       <text x="1012" y="125" fill="#CBD5E1" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="600">d ≤ 0.4340</text>
 
-      <!-- Subtle Top-5 rank tick strip -->
+      <!-- Subtle Top 5 rank tick strip -->
       <g>
         <rect x="1012" y="137" width="38" height="6" rx="3" fill="url(#accent-teal)"/>
         <rect x="1054" y="137" width="18" height="6" rx="3" fill="#334155"/>
@@ -268,7 +268,7 @@
       </g>
     </g>
 
-    <!-- ---------- CAM 03 · QUERY (NEW · REJECTED) ---------- -->
+    <!-- CAM 03 · QUERY (NEW · REJECTED) -->
     <g id="cam-03-query">
       <rect x="912" y="190" width="244" height="128" rx="12" fill="url(#cam3-bg)" stroke="#1E293B" stroke-width="1"/>
 
@@ -290,7 +290,7 @@
         <circle cx="961" cy="240" r="7.5"/>
         <!-- Distinct backpack silhouette -->
         <rect x="971" y="250" width="9" height="20" rx="3.5" fill="#FB7185" fill-opacity="0.5"/>
-        <!-- Wider A-line coat / shorter stance -->
+        <!-- Wider A line coat / shorter stance -->
         <path d="M947,255 C947,249.5 953,248.5 961,248.5 C969,248.5 973,250 973.5,255 L976.5,281 C976.8,283.5 974.5,285 972,285 L970,285 L969,297.5 C969,299.5 967,301 965,301 C963,301 961.5,299.5 961.5,297.5 L961,285 L960,297.5 C960,299.5 958.5,301 956.5,301 C954.5,301 952.5,299.5 952.5,297.5 L951.5,285 L948.5,285 C946,285 944,283.5 944.5,281 Z"/>
       </g>
 
